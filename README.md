@@ -153,7 +153,6 @@ python -m src.finalize_results --results-dir results \
 
 ```
 app.py                     Streamlit Demo
-SERVER_RUNBOOK.md          服务器全量操作手册 + 返回结果清单
 REPORT.md                  全量实验报告（中文）
 results_full/              服务器回传的全量结果、图表、环境日志、汇总表
 src/download_data.py       parquet 下载
@@ -226,9 +225,6 @@ BGE base 微调只超过自己的弱基线；v2-m3 微调后 MRR 明显下降。
 
 ## 下一步
 
-## 下一步
-
-## 下一步
 
 1. 自适应 β：自然长 query 用 0.2，短显式 API query 用 0.5。
 2. 用 BGE v2-m3 的最终结果整理报告与展示；可选在 top-20 上做 CE 分数融合。
