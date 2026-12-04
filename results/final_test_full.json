@@ -1,0 +1,82 @@
+{
+  "best_config": {
+    "lexical_weight": 0.5,
+    "semantic_weight": 0.5,
+    "rrf_k": 10,
+    "api_beta": 0.2
+  },
+  "validation": {
+    "queries": 19454,
+    "mrr_at_k": 0.4246232871682651,
+    "recall_at_k": 0.668962681196669,
+    "k": 10,
+    "lexical_weight": 0.5,
+    "semantic_weight": 0.5,
+    "rrf_k": 10,
+    "api_beta": 0.2,
+    "candidates_queries": 19454,
+    "api_queries": 724,
+    "api_subset_mrr_at_k": 0.4947656318512672,
+    "api_subset_recall_at_k": 0.7527624309392266,
+    "base_api_subset_mrr_at_k": 0.4846257563799,
+    "base_api_subset_recall_at_k": 0.7472375690607734,
+    "api_subset_mrr_delta": 0.0101
+  },
+  "test": {
+    "queries": 19785,
+    "mrr_at_k": 0.42638424572086436,
+    "recall_at_k": 0.6772807682587819,
+    "k": 10,
+    "lexical_weight": 0.5,
+    "semantic_weight": 0.5,
+    "rrf_k": 10,
+    "api_beta": 0.2,
+    "candidates_queries": 19785,
+    "api_queries": 808,
+    "api_subset_mrr_at_k": 0.48683502278799307,
+    "api_subset_recall_at_k": 0.7215346534653465,
+    "base_api_subset_mrr_at_k": 0.47668307009272354,
+    "base_api_subset_recall_at_k": 0.7202970297029703,
+    "api_subset_mrr_delta": 0.0102
+  },
+  "baselines": {
+    "bm25": {
+      "queries": 500,
+      "mrr_at_k": 0.4569206349206349,
+      "recall_at_k": 0.716,
+      "k": 10,
+      "method": "bm25",
+      "split": "test",
+      "candidates": 2000,
+      "top_n": 100,
+      "build_seconds": 0.286,
+      "mean_query_ms": 1.54,
+      "p95_query_ms": 2.47
+    },
+    "semantic": {
+      "queries": 500,
+      "mrr_at_k": 0.5111523809523809,
+      "recall_at_k": 0.764,
+      "k": 10,
+      "method": "unixcoder_mean_pool_cosine",
+      "model": "D:\\dsproject\\dataanalytics\\code_search\\models\\unixcoder-base",
+      "device": "cpu",
+      "split": "test",
+      "candidates": 2000,
+      "encode_seconds": 261.8,
+      "mean_query_ms": 0.03,
+      "p95_query_ms": 0.03
+    },
+    "rrf_0.5": {
+      "queries": 500,
+      "mrr_at_k": 0.5304230158730159,
+      "recall_at_k": 0.794,
+      "k": 10,
+      "method": "rrf(bm25,semantic)",
+      "split": "test",
+      "lexical_weight": 0.5,
+      "semantic_weight": 0.5,
+      "rrf_k": 60
+    }
+  }
+}

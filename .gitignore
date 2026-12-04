@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Large model weights (download separately)
+models/
+
+# Raw data and processed datasets (reproduce with src/download_data.py + src/preprocess.py)
+data/raw/
+data/processed/*.jsonl
+data/processed/*.parquet
+data/processed/*.npy
+
+# Large retrieval artifacts (reproduce with src/semantic_search.py / bm25_baseline.py)
+results/*.npy
+results/*.jsonl
+results/*.log
+!results/train_unixcoder.log
+results/*.tar.gz
+results/*.zip
+
+# Large artifacts under results_full
+results_full/*.npy
+results_full/*.jsonl
+results_full/*.log
+
+# Archives
+*.tar.gz
+*.tgz
+*.zip

@@ -1,0 +1,30 @@
+{
+  "model": "models/bge-reranker-base",
+  "split": "validation",
+  "device": "cuda",
+  "queries": 1000,
+  "top_n": 50,
+  "feature_alpha": 0.7,
+  "gold_in_stage1_topn": 818,
+  "gold_in_stage1_topn_rate": 0.818,
+  "base": {
+    "queries": 1000,
+    "mrr_at_k": 0.43461984126984127,
+    "recall_at_k": 0.671,
+    "k": 10
+  },
+  "stage1_both": {
+    "queries": 1000,
+    "mrr_at_k": 0.4907789682539683,
+    "recall_at_k": 0.699,
+    "k": 10
+  },
+  "stage2_cross_encoder": {
+    "queries": 1000,
+    "mrr_at_k": 0.5082746031746032,
+    "recall_at_k": 0.711,
+    "k": 10
+  },
+  "mean_cross_encoder_seconds": 0.07006817519525066,
+  "total_seconds": 77.7
+}

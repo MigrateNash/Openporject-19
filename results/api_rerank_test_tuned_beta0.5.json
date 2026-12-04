@@ -1,0 +1,306 @@
+{
+  "metrics": {
+    "queries": 500,
+    "mrr_at_k": 0.5560896825396825,
+    "recall_at_k": 0.842,
+    "k": 10,
+    "method": "rrf+api_rerank",
+    "split": "test",
+    "beta": 0.5,
+    "api_queries": 19,
+    "lexical_weight": 0.4,
+    "semantic_weight": 0.6,
+    "rrf_k": 10,
+    "api_subset_mrr_at_k": 0.7078947368421052,
+    "api_subset_recall_at_k": 0.8947368421052632,
+    "base_api_subset_mrr_at_k": 0.7078947368421052,
+    "base_api_subset_recall_at_k": 0.8947368421052632,
+    "api_subset_mrr_delta": 0.0,
+    "api_subset_recall_delta": 0.0
+  },
+  "examples": [
+    {
+      "query": "Make an aware datetime.datetime naive in a given time zone.",
+      "mentions": [
+        "datetime.datetime"
+      ],
+      "top5": [
+        {
+          "id": "0b0a5c62012d9fc6",
+          "api_score": 0.0
+        },
+        {
+          "id": "8386c99defc633d9",
+          "api_score": 0.0
+        },
+        {
+          "id": "d4bed75acf357614",
+          "api_score": 0.0
+        },
+        {
+          "id": "bcf9a21b78280c30",
+          "api_score": 0.0
+        },
+        {
+          "id": "82d69081d1a6d8a3",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "override DbApiHook get_uri method for get_sqlalchemy_engine()",
+      "mentions": [
+        "get_uri",
+        "get_sqlalchemy_engine"
+      ],
+      "top5": [
+        {
+          "id": "d1f0c1203ff9f8f3",
+          "api_score": 0.0
+        },
+        {
+          "id": "733941fa05524dba",
+          "api_score": 0.0
+        },
+        {
+          "id": "de46268c5fa99b04",
+          "api_score": 0.0
+        },
+        {
+          "id": "cf11049d190e583b",
+          "api_score": 0.0
+        },
+        {
+          "id": "89e0a51297ba5ab8",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Send email using backend specified in EMAIL_BACKEND.",
+      "mentions": [
+        "email_backend"
+      ],
+      "top5": [
+        {
+          "id": "3badb2b9085ef984",
+          "api_score": 0.0
+        },
+        {
+          "id": "fd376624b6e2a14f",
+          "api_score": 0.0
+        },
+        {
+          "id": "8b590fd53c9c6a7f",
+          "api_score": 0.0
+        },
+        {
+          "id": "112b4eecc5f77529",
+          "api_score": 0.0
+        },
+        {
+          "id": "beb88399e4d5b397",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Returns a snowflake.connection object",
+      "mentions": [
+        "snowflake.connection"
+      ],
+      "top5": [
+        {
+          "id": "42c51ae88dd6a795",
+          "api_score": 0.0
+        },
+        {
+          "id": "5397340580f9849d",
+          "api_score": 0.0
+        },
+        {
+          "id": "2e1071195c22c5c2",
+          "api_score": 0.0
+        },
+        {
+          "id": "6a81daef638bca40",
+          "api_score": 0.0
+        },
+        {
+          "id": "b6c2d4d9751c900f",
+          "api_score": 1.0
+        }
+      ]
+    },
+    {
+      "query": "Get the underlying `botocore.Credentials` object.",
+      "mentions": [
+        "botocore.credentials"
+      ],
+      "top5": [
+        {
+          "id": "5397340580f9849d",
+          "api_score": 0.0
+        },
+        {
+          "id": "73d54e5305df34b9",
+          "api_score": 0.0
+        },
+        {
+          "id": "16c25a87d9787a49",
+          "api_score": 0.0
+        },
+        {
+          "id": "175bc8ed4452432f",
+          "api_score": 0.0
+        },
+        {
+          "id": "60fb881bea844d6f",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "poke matching files in a directory with self.regex",
+      "mentions": [
+        "self.regex"
+      ],
+      "top5": [
+        {
+          "id": "4686366c23682f74",
+          "api_score": 0.0
+        },
+        {
+          "id": "5cdba3412a8f6073",
+          "api_score": 0.0
+        },
+        {
+          "id": "7082634e3c7e372a",
+          "api_score": 0.0
+        },
+        {
+          "id": "d44ae8ecadda3136",
+          "api_score": 0.0
+        },
+        {
+          "id": "f440f1b7b67af5b6",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Runs Hook.run() with a Tenacity decorator attached to it. This is useful for",
+      "mentions": [
+        "hook.run"
+      ],
+      "top5": [
+        {
+          "id": "599d660ed99ccb24",
+          "api_score": 0.0
+        },
+        {
+          "id": "d4bed75acf357614",
+          "api_score": 0.0
+        },
+        {
+          "id": "5567509ae922ca7b",
+          "api_score": 0.0
+        },
+        {
+          "id": "d19c435489df670e",
+          "api_score": 0.0
+        },
+        {
+          "id": "e1b169aefcf5b33a",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Handles error callbacks when using Segment with segment_debug_mode set to True",
+      "mentions": [
+        "segment_debug_mode"
+      ],
+      "top5": [
+        {
+          "id": "624cc3ae3d6ccde1",
+          "api_score": 0.0
+        },
+        {
+          "id": "9e575e1671c2c287",
+          "api_score": 0.0
+        },
+        {
+          "id": "0e1d4756d86c2dce",
+          "api_score": 0.0
+        },
+        {
+          "id": "b217bbc4540dd1d8",
+          "api_score": 0.0
+        },
+        {
+          "id": "d409b99dcf633621",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Wrapper around datetime.datetime that adds settings.TIMEZONE if tzinfo not specified",
+      "mentions": [
+        "datetime.datetime",
+        "settings.timezone"
+      ],
+      "top5": [
+        {
+          "id": "8386c99defc633d9",
+          "api_score": 0.0
+        },
+        {
+          "id": "8da94fe01a7e6f20",
+          "api_score": 0.0
+        },
+        {
+          "id": "efb566cf1a9715ac",
+          "api_score": 0.0
+        },
+        {
+          "id": "d4bed75acf357614",
+          "api_score": 0.0
+        },
+        {
+          "id": "0b0a5c62012d9fc6",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Given either a manually set token or a conn_id, return the webhook_token to use",
+      "mentions": [
+        "conn_id",
+        "webhook_token"
+      ],
+      "top5": [
+        {
+          "id": "8d19b964dcf49fd3",
+          "api_score": 0.0
+        },
+        {
+          "id": "ecf858b1c0538772",
+          "api_score": 0.0
+        },
+        {
+          "id": "8285a450b3837b5e",
+          "api_score": 0.0
+        },
+        {
+          "id": "713867621e331d72",
+          "api_score": 0.0
+        },
+        {
+          "id": "eead1e9736aa1109",
+          "api_score": 0.0
+        }
+      ]
+    }
+  ]
+}

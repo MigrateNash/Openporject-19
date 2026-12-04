@@ -1,0 +1,82 @@
+{
+  "best_config": {
+    "lexical_weight": 0.4,
+    "semantic_weight": 0.6,
+    "rrf_k": 10,
+    "api_beta": 0.0
+  },
+  "validation": {
+    "queries": 500,
+    "mrr_at_k": 0.4899547619047619,
+    "recall_at_k": 0.768,
+    "k": 10,
+    "lexical_weight": 0.4,
+    "semantic_weight": 0.6,
+    "rrf_k": 10,
+    "api_beta": 0.0,
+    "candidates_queries": 500,
+    "api_queries": 0,
+    "api_subset_mrr_at_k": null,
+    "api_subset_recall_at_k": null,
+    "base_api_subset_mrr_at_k": null,
+    "base_api_subset_recall_at_k": null,
+    "api_subset_mrr_delta": null
+  },
+  "test": {
+    "queries": 500,
+    "mrr_at_k": 0.5560896825396825,
+    "recall_at_k": 0.842,
+    "k": 10,
+    "lexical_weight": 0.4,
+    "semantic_weight": 0.6,
+    "rrf_k": 10,
+    "api_beta": 0.0,
+    "candidates_queries": 500,
+    "api_queries": 0,
+    "api_subset_mrr_at_k": null,
+    "api_subset_recall_at_k": null,
+    "base_api_subset_mrr_at_k": null,
+    "base_api_subset_recall_at_k": null,
+    "api_subset_mrr_delta": null
+  },
+  "baselines": {
+    "bm25": {
+      "queries": 500,
+      "mrr_at_k": 0.4569206349206349,
+      "recall_at_k": 0.716,
+      "k": 10,
+      "method": "bm25",
+      "split": "test",
+      "candidates": 2000,
+      "top_n": 100,
+      "build_seconds": 0.286,
+      "mean_query_ms": 1.54,
+      "p95_query_ms": 2.47
+    },
+    "semantic": {
+      "queries": 500,
+      "mrr_at_k": 0.5111523809523809,
+      "recall_at_k": 0.764,
+      "k": 10,
+      "method": "unixcoder_mean_pool_cosine",
+      "model": "D:\\dsproject\\dataanalytics\\code_search\\models\\unixcoder-base",
+      "device": "cpu",
+      "split": "test",
+      "candidates": 2000,
+      "encode_seconds": 261.8,
+      "mean_query_ms": 0.03,
+      "p95_query_ms": 0.03
+    },
+    "rrf_0.5": {
+      "queries": 500,
+      "mrr_at_k": 0.5304230158730159,
+      "recall_at_k": 0.794,
+      "k": 10,
+      "method": "rrf(bm25,semantic)",
+      "split": "test",
+      "lexical_weight": 0.5,
+      "semantic_weight": 0.5,
+      "rrf_k": 60
+    }
+  }
+}

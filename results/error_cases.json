@@ -1,0 +1,1297 @@
+{
+  "config": {
+    "lexical_weight": 0.5,
+    "semantic_weight": 0.5,
+    "rrf_k": 10
+  },
+  "counts": {
+    "rrf_success": 13399,
+    "rrf_fail_bm25_only": 495,
+    "rrf_fail_semantic_only": 529,
+    "all_fail": 5362
+  },
+  "cases": [
+    {
+      "category": "rrf_fail_bm25_only",
+      "query": "gate ccx a,b,c",
+      "gold_func": "ToffoliGate._define",
+      "gold_repo": "Qiskit/qiskit-terra",
+      "code_chars": 788,
+      "api_mentions": [],
+      "bm25_rank": 8,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "ccx",
+          "repo": "Qiskit/qiskit-terra"
+        },
+        {
+          "func": "bBitMinHash._calc_c",
+          "repo": "ekzhu/datasketch"
+        },
+        {
+          "func": "AstInterpreter._create_dag_op",
+          "repo": "Qiskit/qiskit-terra"
+        },
+        {
+          "func": "Alea.state",
+          "repo": "jazzband/django-ddp"
+        },
+        {
+          "func": "simplify_U",
+          "repo": "Qiskit/qiskit-terra"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Invokes a method on a given instance by applying a specified Callable.",
+      "gold_func": "CloudSpannerHook._apply_to_instance",
+      "gold_repo": "apache/airflow",
+      "code_chars": 687,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "fluent",
+          "repo": "h2non/pook"
+        },
+        {
+          "func": "SeparateClassMethod.instance_method",
+          "repo": "python-useful-helpers/advanced-descriptors"
+        },
+        {
+          "func": "mk_operation",
+          "repo": "xtuml/pyxtuml"
+        },
+        {
+          "func": "trigger_methods",
+          "repo": "h2non/pook"
+        },
+        {
+          "func": "process_task",
+          "repo": "datacamp/pythonwhat"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Will build the actual config for Jinja2, based on SDK config.",
+      "gold_func": "build_config",
+      "gold_repo": "Azure/azure-sdk-for-python",
+      "code_chars": 1162,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "load_build_config",
+          "repo": "singularityhub/sregistry-cli"
+        },
+        {
+          "func": "register_jinja",
+          "repo": "hustlzp/Flask-Boost"
+        },
+        {
+          "func": "create_input",
+          "repo": "rupertford/melody"
+        },
+        {
+          "func": "build",
+          "repo": "singularityhub/sregistry-cli"
+        },
+        {
+          "func": "build_package_from_pr_number",
+          "repo": "Azure/azure-sdk-for-python"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Return freqs and averaged PSD for given center frequency",
+      "gold_func": "PSD.result",
+      "gold_repo": "xmikos/soapy_power",
+      "code_chars": 610,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "_multirate_fb",
+          "repo": "librosa/librosa"
+        },
+        {
+          "func": "mr_frequencies",
+          "repo": "librosa/librosa"
+        },
+        {
+          "func": "gaussian",
+          "repo": "Qiskit/qiskit-terra"
+        },
+        {
+          "func": "semitone_filterbank",
+          "repo": "librosa/librosa"
+        },
+        {
+          "func": "PSD.set_center_freq",
+          "repo": "xmikos/soapy_power"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Creates a new node. Checks if the new node needs to know the trajectory.",
+      "gold_func": "Trajectory._construct_instance",
+      "gold_repo": "SmokinCaterpillar/pypet",
+      "code_chars": 269,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "HDF5StorageService._trj_merge_trajectories",
+          "repo": "SmokinCaterpillar/pypet"
+        },
+        {
+          "func": "HDF5StorageService._tree_load_sub_branch",
+          "repo": "SmokinCaterpillar/pypet"
+        },
+        {
+          "func": "HDF5StorageService._tree_load_nodes_dfs",
+          "repo": "SmokinCaterpillar/pypet"
+        },
+        {
+          "func": "HDF5StorageService._tree_load_link",
+          "repo": "SmokinCaterpillar/pypet"
+        },
+        {
+          "func": "ReferenceWrapper.store",
+          "repo": "SmokinCaterpillar/pypet"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Set the key wrapping data attributes using a dictionary.",
+      "gold_func": "Key.key_wrapping_data",
+      "gold_repo": "OpenKMIP/PyKMIP",
+      "code_chars": 3149,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "ProxyKmipClient._build_key_wrapping_specification",
+          "repo": "OpenKMIP/PyKMIP"
+        },
+        {
+          "func": "HDF5StorageService._prm_write_dict_as_table",
+          "repo": "SmokinCaterpillar/pypet"
+        },
+        {
+          "func": "ProxyKmipClient.get",
+          "repo": "OpenKMIP/PyKMIP"
+        },
+        {
+          "func": "Dict",
+          "repo": "dagster-io/dagster"
+        },
+        {
+          "func": "convert_keys_to_string",
+          "repo": "lepture/flask-oauthlib"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Print operational metrics for the scheduler test.",
+      "gold_func": "SchedulerMetricsJob.print_stats",
+      "gold_repo": "apache/airflow",
+      "code_chars": 1610,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "glm",
+          "repo": "h2oai/h2o-3"
+        },
+        {
+          "func": "Airflow.health",
+          "repo": "apache/airflow"
+        },
+        {
+          "func": "deeplearning",
+          "repo": "h2oai/h2o-3"
+        },
+        {
+          "func": "BaseJob.heartbeat",
+          "repo": "apache/airflow"
+        },
+        {
+          "func": "gbm",
+          "repo": "h2oai/h2o-3"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Inverse short-time Fourier transform (ISTFT).",
+      "gold_func": "istft",
+      "gold_repo": "librosa/librosa",
+      "code_chars": 2527,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "time_stretch",
+          "repo": "librosa/librosa"
+        },
+        {
+          "func": "hpss",
+          "repo": "librosa/librosa"
+        },
+        {
+          "func": "harmonic",
+          "repo": "librosa/librosa"
+        },
+        {
+          "func": "DictInput.transform",
+          "repo": "MuhammedHasan/sklearn_utils"
+        },
+        {
+          "func": "inverse_transform_fn",
+          "repo": "tensorflow/probability"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Connection to Earth explorer without proxy",
+      "gold_func": "USGSDownload.connect_earthexplorer",
+      "gold_repo": "lucaslamounier/USGSDownload",
+      "code_chars": 1234,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "_HTTPClient.get_connection",
+          "repo": "Azure/azure-sdk-for-python"
+        },
+        {
+          "func": "build_agency",
+          "repo": "hiposfer/o2g"
+        },
+        {
+          "func": "expdecay_despike",
+          "repo": "oscarbranson/latools"
+        },
+        {
+          "func": "WebSocketConnection._connect",
+          "repo": "Crypto-toolbox/btfxwss"
+        },
+        {
+          "func": "MongoEngineConnection.prepare",
+          "repo": "marrow/web.db"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Translate lines with ?/?? at the end",
+      "gold_func": "transform_help_end",
+      "gold_repo": "cloud9ers/gurumate",
+      "code_chars": 428,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "convert",
+          "repo": "pyblish/pyblish-maya"
+        },
+        {
+          "func": "url_concat",
+          "repo": "avelino/bottle-auth"
+        },
+        {
+          "func": "insert_markers",
+          "repo": "RRZE-HPC/kerncraft"
+        },
+        {
+          "func": "_HTTPClient._update_request_uri_query",
+          "repo": "Azure/azure-sdk-for-python"
+        },
+        {
+          "func": "format_lines",
+          "repo": "tnkteja/myhelp"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Helper for _forward and _inverse_event_shape.",
+      "gold_func": "Transpose._event_shape",
+      "gold_repo": "tensorflow/probability",
+      "code_chars": 1107,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "HiddenMarkovModel._marginal_hidden_probs",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "BatchReshape._call_and_reshape_output",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "extend_results_extrapoling_relations",
+          "repo": "addok/addok"
+        },
+        {
+          "func": "StructuralTimeSeries.batch_shape",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "_compute_min_event_ndims",
+          "repo": "tensorflow/probability"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Run the poll loop. This method never returns.",
+      "gold_func": "ParentPollerWindows.run",
+      "gold_repo": "cloud9ers/gurumate",
+      "code_chars": 1551,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "HBSocketChannel._poll",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "StreamConn.run",
+          "repo": "alpacahq/alpaca-trade-api-python"
+        },
+        {
+          "func": "loop_tk",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "SubSocketChannel.flush",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "ZMQSocketChannel._run_loop",
+          "repo": "cloud9ers/gurumate"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Read the data encoding the RevokeRequestPayload object and decode it",
+      "gold_func": "RevokeRequestPayload.read",
+      "gold_repo": "OpenKMIP/PyKMIP",
+      "code_chars": 907,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "DisplayObject.reload",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "OAuth1RequestValidator.verify_request_token",
+          "repo": "lepture/flask-oauthlib"
+        },
+        {
+          "func": "get_content",
+          "repo": "soimort/you-get"
+        },
+        {
+          "func": "parse",
+          "repo": "WoLpH/mt940"
+        },
+        {
+          "func": "OAuth1RequestValidator.get_redirect_uri",
+          "repo": "lepture/flask-oauthlib"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Compute the counts of values appearing in a column, or co-occurence counts between two columns.",
+      "gold_func": "H2OFrame.table",
+      "gold_repo": "h2oai/h2o-3",
+      "code_chars": 205,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "_compute_nfp_uniform",
+          "repo": "ekzhu/datasketch"
+        },
+        {
+          "func": "multi_rouge_n",
+          "repo": "pltrdy/rouge"
+        },
+        {
+          "func": "Dataset.get_feature_counts",
+          "repo": "neurosynth/neurosynth"
+        },
+        {
+          "func": "_BaseSampler.rooted_samples_by_file",
+          "repo": "kurtbrose/sampro"
+        },
+        {
+          "func": "average_data",
+          "repo": "Qiskit/qiskit-terra"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Factory function to create a properly initialized task.",
+      "gold_func": "task_with_callable",
+      "gold_repo": "phoikoi/sisy",
+      "code_chars": 1305,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "task_create",
+          "repo": "Loudr/asana-hub"
+        },
+        {
+          "func": "process_task",
+          "repo": "datacamp/pythonwhat"
+        },
+        {
+          "func": "TransportWorker.create_missing_task",
+          "repo": "Loudr/asana-hub"
+        },
+        {
+          "func": "Task.child_object",
+          "repo": "solvebio/solvebio-python"
+        },
+        {
+          "func": "TaskTemplate.check_and_create_outputs",
+          "repo": "TDG-Platform/cloud-harness"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_semantic_only",
+      "query": "Returns all values for the given header as a list.",
+      "gold_func": "HTTPHeaders.get_list",
+      "gold_repo": "avelino/bottle-auth",
+      "code_chars": 127,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 6,
+      "top5": [
+        {
+          "func": "Prints._header_constructor",
+          "repo": "funilrys/PyFunceble"
+        },
+        {
+          "func": "HandyConfigParser.getlist",
+          "repo": "tnkteja/myhelp"
+        },
+        {
+          "func": "Prints._before_header",
+          "repo": "funilrys/PyFunceble"
+        },
+        {
+          "func": "HTTPHeaders.get_all",
+          "repo": "avelino/bottle-auth"
+        },
+        {
+          "func": "Config.getlist",
+          "repo": "nicfit/nicfit.py"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Writes given dict to file.",
+      "gold_func": "GitHub_Traffic.write_data_to_file",
+      "gold_repo": "LLNL/scraper",
+      "code_chars": 789,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "Logs._write_content",
+          "repo": "funilrys/PyFunceble"
+        },
+        {
+          "func": "PostgresContentsManager._save_notebook",
+          "repo": "quantopian/pgcontents"
+        },
+        {
+          "func": "NextflowGenerator.dag_to_file",
+          "repo": "assemblerflow/flowcraft"
+        },
+        {
+          "func": "dump",
+          "repo": "open-mmlab/mmcv"
+        },
+        {
+          "func": "DeferQueue.request_writes",
+          "repo": "boto/s3transfer"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Read the data encoding the Poll request payload and decode it into",
+      "gold_func": "PollRequestPayload.read",
+      "gold_repo": "OpenKMIP/PyKMIP",
+      "code_chars": 728,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "JsonCodec.decode",
+          "repo": "ibm-watson-iot/iot-python"
+        },
+        {
+          "func": "get_content",
+          "repo": "soimort/you-get"
+        },
+        {
+          "func": "StackSentinelClient.send_error",
+          "repo": "StackSentinel/stacksentinel-python"
+        },
+        {
+          "func": "DDPWebSocketApplication.ddp_frames_from_message",
+          "repo": "jazzband/django-ddp"
+        },
+        {
+          "func": "DeriveKeyRequestPayload.read",
+          "repo": "OpenKMIP/PyKMIP"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Convenience property for externally accessing an authenticated",
+      "gold_func": "LDAP3LoginManager.connection",
+      "gold_repo": "nickw444/flask-ldap3-login",
+      "code_chars": 898,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "AuthorizationProvider.access",
+          "repo": "authomatic/authomatic"
+        },
+        {
+          "func": "fetch_celery_task_state",
+          "repo": "apache/airflow"
+        },
+        {
+          "func": "InteractiveShell.init_user_ns",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "Client._get_service",
+          "repo": "singularityhub/sregistry-cli"
+        },
+        {
+          "func": "DispatchModelSerializer.hide_authenticated_fields",
+          "repo": "ubyssey/dispatch"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_bm25_only",
+      "query": "Generate boolean array from list of limit tuples.",
+      "gold_func": "tuples_2_bool",
+      "gold_repo": "oscarbranson/latools",
+      "code_chars": 201,
+      "api_mentions": [],
+      "bm25_rank": 8,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "Model.get_by",
+          "repo": "josiahcarlson/rom"
+        },
+        {
+          "func": "delimit",
+          "repo": "bruth/cypher"
+        },
+        {
+          "func": "Stream.insert_array",
+          "repo": "connectordb/connectordb-python"
+        },
+        {
+          "func": "Giphy.search_list",
+          "repo": "shaunduncan/giphypop"
+        },
+        {
+          "func": "ArrayParameter._store",
+          "repo": "SmokinCaterpillar/pypet"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_bm25_only",
+      "query": "Download remote .tar.bz file.",
+      "gold_func": "USGSDownload.download",
+      "gold_repo": "lucaslamounier/USGSDownload",
+      "code_chars": 2098,
+      "api_mentions": [
+        "tar.bz"
+      ],
+      "bm25_rank": 8,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "create_build_package",
+          "repo": "singularityhub/sregistry-cli"
+        },
+        {
+          "func": "is_archive_file",
+          "repo": "tnkteja/myhelp"
+        },
+        {
+          "func": "SBU.download",
+          "repo": "pytorch/vision"
+        },
+        {
+          "func": "download_task",
+          "repo": "singularityhub/sregistry-cli"
+        },
+        {
+          "func": "SageMakerHook.tar_and_s3_upload",
+          "repo": "apache/airflow"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_bm25_only",
+      "query": "Process INFO lines sent by the server to reconfigure client",
+      "gold_func": "Client._process_info",
+      "gold_repo": "nats-io/asyncio-nats",
+      "code_chars": 882,
+      "api_mentions": [],
+      "bm25_rank": 8,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "Client._process_connect_init",
+          "repo": "nats-io/asyncio-nats"
+        },
+        {
+          "func": "DHCPCAPFSM.process_received_ack",
+          "repo": "juga0/dhcpcanon"
+        },
+        {
+          "func": "DHCPCAPFSM.process_received_nak",
+          "repo": "juga0/dhcpcanon"
+        },
+        {
+          "func": "BtfxWss.reset",
+          "repo": "Crypto-toolbox/btfxwss"
+        },
+        {
+          "func": "BatchClient.unit_client",
+          "repo": "farzadghanei/statsd-metrics"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "We separate some of the common debugger command checks here:",
+      "gold_func": "CommandProcessor.ok_for_running",
+      "gold_repo": "rocky/python3-trepan",
+      "code_chars": 1282,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "CommandProcessor.process_commands",
+          "repo": "rocky/python3-trepan"
+        },
+        {
+          "func": "TrepanCore.trace_dispatch",
+          "repo": "rocky/python3-trepan"
+        },
+        {
+          "func": "spawnb._spawn",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "insanity_checks",
+          "repo": "assemblerflow/flowcraft"
+        },
+        {
+          "func": "ExtensionSet.activate",
+          "repo": "rackerlabs/timid"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_semantic_only",
+      "query": "Parse a int in parameter list",
+      "gold_func": "param_num",
+      "gold_repo": "LionelAuroux/pyrser",
+      "code_chars": 89,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 5,
+      "top5": [
+        {
+          "func": "_parse_parameter_list",
+          "repo": "dave-shawley/ietfparse"
+        },
+        {
+          "func": "WikiText.parameters",
+          "repo": "5j9/wikitextparser"
+        },
+        {
+          "func": "parse_forwarded",
+          "repo": "dave-shawley/ietfparse"
+        },
+        {
+          "func": "parse_content_type",
+          "repo": "dave-shawley/ietfparse"
+        },
+        {
+          "func": "hook_param",
+          "repo": "LionelAuroux/pyrser"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Adds a message given by ID or name.",
+      "gold_func": "MessagesHandlerMixIn.add_message",
+      "gold_repo": "PyCQA/pylint",
+      "code_chars": 429,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "SlackClientProtocol.make_message",
+          "repo": "djangobot/djangobot"
+        },
+        {
+          "func": "Gateway.send",
+          "repo": "kolypto/py-smsframework"
+        },
+        {
+          "func": "Sender.send",
+          "repo": "Azure/azure-sdk-for-python"
+        },
+        {
+          "func": "FrameCommand.run",
+          "repo": "rocky/python3-trepan"
+        },
+        {
+          "func": "SessionSender.queue_message",
+          "repo": "Azure/azure-sdk-for-python"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Specifies the return type for a published service.",
+      "gold_func": "returns",
+      "gold_repo": "Azure/Azure-MachineLearning-ClientLibrary-Python",
+      "code_chars": 229,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "service",
+          "repo": "Azure/Azure-MachineLearning-ClientLibrary-Python"
+        },
+        {
+          "func": "get_service",
+          "repo": "opencast/pyCA"
+        },
+        {
+          "func": "RequestBuilder.to_service",
+          "repo": "HumanBrainProject/hbp-service-client"
+        },
+        {
+          "func": "Courses.get_published_courses_in_account",
+          "repo": "uw-it-aca/uw-restclients-canvas"
+        },
+        {
+          "func": "Courses.get_published_courses_in_account_by_sis_id",
+          "repo": "uw-it-aca/uw-restclients-canvas"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Fetch the messages from the channel.",
+      "gold_func": "Slack.fetch",
+      "gold_repo": "chaoss/grimoirelab-perceval",
+      "code_chars": 366,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "SlackClientProtocol.make_message",
+          "repo": "djangobot/djangobot"
+        },
+        {
+          "func": "SlackClient.channel_info",
+          "repo": "chaoss/grimoirelab-perceval"
+        },
+        {
+          "func": "SlackClientFactory.read_channel",
+          "repo": "djangobot/djangobot"
+        },
+        {
+          "func": "SlackAPI.channel_from_name",
+          "repo": "djangobot/djangobot"
+        },
+        {
+          "func": "Mattermost.fetch_items",
+          "repo": "chaoss/grimoirelab-perceval"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Adds events to the queue. Will ignore events that occur before the",
+      "gold_func": "EventQueue.add_event",
+      "gold_repo": "piface/pifacecommon",
+      "code_chars": 1100,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "RiemannTCP.emptyQueue",
+          "repo": "calston/tensor"
+        },
+        {
+          "func": "RiemannTCP.eventsReceived",
+          "repo": "calston/tensor"
+        },
+        {
+          "func": "HdlSimulator.run",
+          "repo": "Nic30/hwt"
+        },
+        {
+          "func": "TensorService.sendEvent",
+          "repo": "calston/tensor"
+        },
+        {
+          "func": "order_events",
+          "repo": "wreckage/django-happenings"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Write the data encoding the GetAttributeList request payload to a",
+      "gold_func": "GetAttributeListRequestPayload.write",
+      "gold_repo": "OpenKMIP/PyKMIP",
+      "code_chars": 513,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "download_file",
+          "repo": "ricobl/django-importer"
+        },
+        {
+          "func": "Cursor.to_list",
+          "repo": "capitalone/giraffez"
+        },
+        {
+          "func": "KMIPProxy.get_attribute_list",
+          "repo": "OpenKMIP/PyKMIP"
+        },
+        {
+          "func": "_report_message",
+          "repo": "rollbar/pyrollbar"
+        },
+        {
+          "func": "ActivateRequestPayload.write",
+          "repo": "OpenKMIP/PyKMIP"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "This function will extract the various operation time for GLRM model building iterations.",
+      "gold_func": "extractRunInto",
+      "gold_repo": "h2oai/h2o-3",
+      "code_chars": 2983,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "Benchmark.configure_arggroup",
+          "repo": "RRZE-HPC/kerncraft"
+        },
+        {
+          "func": "fit_sparse",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "glm",
+          "repo": "h2oai/h2o-3"
+        },
+        {
+          "func": "thread",
+          "repo": "jshiv/turntable"
+        },
+        {
+          "func": "add_parameters",
+          "repo": "SmokinCaterpillar/pypet"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "list a specific log for a builder, or the latest log if none provided",
+      "gold_func": "list_logs",
+      "gold_repo": "singularityhub/sregistry-cli",
+      "code_chars": 212,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "logs",
+          "repo": "singularityhub/sregistry-cli"
+        },
+        {
+          "func": "Git.fetch_items",
+          "repo": "chaoss/grimoirelab-perceval"
+        },
+        {
+          "func": "ElasticsearchTaskHandler._read",
+          "repo": "apache/airflow"
+        },
+        {
+          "func": "HdfsSensor.filter_for_ignored_ext",
+          "repo": "apache/airflow"
+        },
+        {
+          "func": "WasbTaskHandler._read",
+          "repo": "apache/airflow"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "return sampled stacks in form suitable for inclusion in a",
+      "gold_func": "_BaseSampler.flame_map",
+      "gold_repo": "kurtbrose/sampro",
+      "code_chars": 643,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "Iota.get_transfers",
+          "repo": "iotaledger/iota.lib.py"
+        },
+        {
+          "func": "InputSplitter.push_accepts_more",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "loads",
+          "repo": "leovp/steamfiles"
+        },
+        {
+          "func": "Iota.get_account_data",
+          "repo": "iotaledger/iota.lib.py"
+        },
+        {
+          "func": "InteractiveShell.init_user_ns",
+          "repo": "cloud9ers/gurumate"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Iterates over parent-child relations",
+      "gold_func": "OlsClient.iter_hierarchy",
+      "gold_repo": "cthoyt/ols-client",
+      "code_chars": 522,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "ClusterableModel.from_serializable_data",
+          "repo": "wagtail/django-modelcluster"
+        },
+        {
+          "func": "get_all_child_m2m_relations",
+          "repo": "wagtail/django-modelcluster"
+        },
+        {
+          "func": "ClusterableModel.save",
+          "repo": "wagtail/django-modelcluster"
+        },
+        {
+          "func": "Trajectory._finalize_run",
+          "repo": "SmokinCaterpillar/pypet"
+        },
+        {
+          "func": "get_all_child_relations",
+          "repo": "wagtail/django-modelcluster"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_bm25_only",
+      "query": "Save current position.",
+      "gold_func": "Stream.save_context",
+      "gold_repo": "LionelAuroux/pyrser",
+      "code_chars": 104,
+      "api_mentions": [],
+      "bm25_rank": 8,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "CompletionWidget._current_text_cursor",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "REST.get_position",
+          "repo": "alpacahq/alpaca-trade-api-python"
+        },
+        {
+          "func": "ParseNode.position",
+          "repo": "treycucco/pyebnf"
+        },
+        {
+          "func": "Cursor.position",
+          "repo": "LionelAuroux/pyrser"
+        },
+        {
+          "func": "SSHKey._unpack_by_int",
+          "repo": "ojarva/python-sshpubkeys"
+        }
+      ]
+    },
+    {
+      "category": "rrf_fail_bm25_only",
+      "query": "Handle messages known to be on an engine when the engine unregisters.",
+      "gold_func": "Client._handle_stranded_msgs",
+      "gold_repo": "cloud9ers/gurumate",
+      "code_chars": 731,
+      "api_mentions": [],
+      "bm25_rank": 7,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "DatabaseExtension._handle_event",
+          "repo": "marrow/web.db"
+        },
+        {
+          "func": "use",
+          "repo": "h2non/pook"
+        },
+        {
+          "func": "TaskScheduler._unregister_engine",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "Hub.unregister_engine",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "Engine.disable",
+          "repo": "h2non/pook"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Load from a file into the target table, handling each step of the",
+      "gold_func": "TeradataBulkLoad.from_file",
+      "gold_repo": "capitalone/giraffez",
+      "code_chars": 1620,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "timid",
+          "repo": "rackerlabs/timid"
+        },
+        {
+          "func": "Step.parse_file",
+          "repo": "rackerlabs/timid"
+        },
+        {
+          "func": "_leapfrog",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "TeradataBulkLoad.release",
+          "repo": "capitalone/giraffez"
+        },
+        {
+          "func": "glm",
+          "repo": "h2oai/h2o-3"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Internal function that updates the status",
+      "gold_func": "_html_checker",
+      "gold_repo": "Qiskit/qiskit-terra",
+      "code_chars": 928,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "IProvider._receive_status",
+          "repo": "kolypto/py-smsframework"
+        },
+        {
+          "func": "optimize_function",
+          "repo": "zomux/deepy"
+        },
+        {
+          "func": "InstituteHandler.update_institute",
+          "repo": "Clinical-Genomics/scout"
+        },
+        {
+          "func": "SyncObj.printStatus",
+          "repo": "bakwc/PySyncObj"
+        },
+        {
+          "func": "GeneralNeuralTrainer.learning_function",
+          "repo": "zomux/deepy"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Make request parameters right.",
+      "gold_func": "prepare_request",
+      "gold_repo": "lepture/flask-oauthlib",
+      "code_chars": 341,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "JenkinsJobTriggerOperator.build_job",
+          "repo": "apache/airflow"
+        },
+        {
+          "func": "validate_params",
+          "repo": "proofit404/service-factory"
+        },
+        {
+          "func": "CompletionHtml.select_right",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "Sum.make_component_state_space_models",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "NextflowInspector._rightleft",
+          "repo": "assemblerflow/flowcraft"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "A shortcut for typical confirmation prompt.",
+      "gold_func": "confirm",
+      "gold_repo": "neithere/argh",
+      "code_chars": 862,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "IPythonWidget._show_interpreter_prompt",
+          "repo": "cloud9ers/gurumate"
+        },
+        {
+          "func": "Device.send_confirmation",
+          "repo": "Nekmo/amazon-dash"
+        },
+        {
+          "func": "query_yes_quit",
+          "repo": "MinchinWeb/minchin.text"
+        },
+        {
+          "func": "query_yes_no",
+          "repo": "MinchinWeb/minchin.text"
+        },
+        {
+          "func": "MainWindow.add_menu_action",
+          "repo": "cloud9ers/gurumate"
+        }
+      ]
+    },
+    {
+      "category": "all_fail",
+      "query": "Runs the model to generate a distribution `q(f | x_{1:T})`.",
+      "gold_func": "EncoderStatic.call",
+      "gold_repo": "tensorflow/probability",
+      "code_chars": 740,
+      "api_mentions": [],
+      "bm25_rank": 0,
+      "semantic_rank": 0,
+      "top5": [
+        {
+          "func": "_kl_deterministic_distribution",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "_get_filter_indices",
+          "repo": "MaxStrange/AudioSegment"
+        },
+        {
+          "func": "expectation_importance_sampler",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "_make_kl_divergence_fn",
+          "repo": "tensorflow/probability"
+        },
+        {
+          "func": "JointDistributionNamed._build",
+          "repo": "tensorflow/probability"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "model": "models/bge-reranker-finetuned",
+  "split": "test",
+  "device": "cuda",
+  "queries": 19785,
+  "top_n": 20,
+  "feature_alpha": 0.7,
+  "gold_in_stage1_topn": 15372,
+  "gold_in_stage1_topn_rate": 0.7769522365428355,
+  "base": {
+    "queries": 19785,
+    "mrr_at_k": 0.4259696499271935,
+    "recall_at_k": 0.6772302249178671,
+    "k": 10
+  },
+  "stage1_both": {
+    "queries": 19785,
+    "mrr_at_k": 0.497408590763405,
+    "recall_at_k": 0.7151882739449078,
+    "k": 10
+  },
+  "stage2_cross_encoder": {
+    "queries": 19785,
+    "mrr_at_k": 0.5324879558427701,
+    "recall_at_k": 0.746878948698509,
+    "k": 10
+  },
+  "mean_cross_encoder_seconds": 0.04470572428968927,
+  "total_seconds": 932.7
+}

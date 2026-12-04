@@ -1,0 +1,347 @@
+{
+  "metrics": {
+    "queries": 19454,
+    "mrr_at_k": 0.4970921432895834,
+    "recall_at_k": 0.6981597614886399,
+    "k": 10,
+    "method": "bm25",
+    "split": "validation",
+    "candidates": 19454,
+    "top_n": 100,
+    "build_seconds": 2.424,
+    "mean_query_ms": 85.66,
+    "p95_query_ms": 311.18
+  },
+  "examples": [
+    {
+      "query": "Save model to a pickle located at `path`",
+      "gold_func": "ActWrapper.save_act",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "Model.save",
+          "repository": "numenta/nupic",
+          "score": 27.9283
+        },
+        {
+          "func_name": "Model._getModelPickleFilePath",
+          "repository": "numenta/nupic",
+          "score": 26.0045
+        },
+        {
+          "func_name": "Model._getModelExtraDataDir",
+          "repository": "numenta/nupic",
+          "score": 18.2391
+        },
+        {
+          "func_name": "CloudPickler.save_function_tuple",
+          "repository": "apache/incubator-heron",
+          "score": 17.503
+        },
+        {
+          "func_name": "RolloutWorker.save_policy",
+          "repository": "openai/baselines",
+          "score": 17.4357
+        }
+      ]
+    },
+    {
+      "query": "CNN from Nature paper.",
+      "gold_func": "nature_cnn",
+      "gold_repo": "openai/baselines",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "CNN2d",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 15.494
+        },
+        {
+          "func_name": "nature_cnn",
+          "repository": "openai/baselines",
+          "score": 14.829
+        },
+        {
+          "func_name": "EVM.SGT",
+          "repository": "trailofbits/manticore",
+          "score": 10.5158
+        },
+        {
+          "func_name": "Inspire2CDS.update_cnum",
+          "repository": "inspirehep/harvesting-kit",
+          "score": 9.2178
+        },
+        {
+          "func_name": "lightcurve_ptp_measures",
+          "repository": "waqasbhatti/astrobase",
+          "score": 8.4341
+        }
+      ]
+    },
+    {
+      "query": "Stack of fully-connected layers to be used in a policy / q-function approximator\n\n    Parameters:\n    ----------\n\n    num_layers: int                 number of fully-connected layers (default: 2)\n\n    num_hidden: int                 size of fully-connected layers (default: 64)\n\n    activation:                     activation function (default: tf.tanh)\n\n    Returns:\n    -------\n\n    function that builds fully connected network with a given input tensor / placeholder",
+      "gold_func": "mlp",
+      "gold_repo": "openai/baselines",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "find_contours",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 91.4007
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 82.041
+        },
+        {
+          "func_name": "nn",
+          "repository": "openai/baselines",
+          "score": 76.4863
+        },
+        {
+          "func_name": "convert_tanh",
+          "repository": "nerox8664/pytorch2keras",
+          "score": 72.779
+        },
+        {
+          "func_name": "LineString.is_out_of_image",
+          "repository": "aleju/imgaug",
+          "score": 64.0992
+        }
+      ]
+    },
+    {
+      "query": "Builds LSTM (Long-Short Term Memory) network to be used in a policy.\n    Note that the resulting function returns not only the output of the LSTM\n    (i.e. hidden state of lstm for each step in the sequence), but also a dictionary\n    with auxiliary tensors to be set as policy attributes.\n\n    Specifically,\n        S is a placeholder to feed current state (LSTM state has to be managed outside policy)\n        M is a placeholder for the mask (used to mask out observations after the end of the episode, but can be used for other purposes too)\n        initial_state is a numpy array containing initial lstm state (usually zeros)\n        state is the output LSTM state (to be fed into S at the next call)\n\n\n    An example of usage of lstm-based policy can be found here: common/tests/test_doc_examples.py/test_lstm_example\n\n    Parameters:\n    ----------\n\n    nlstm: int          LSTM hidden state size\n\n    layer_norm: bool    if True, layer-normalized version of LSTM is used\n\n    Returns:\n    -------\n\n    function that builds LSTM with a given input tensor / placeholder",
+      "gold_func": "lstm",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "lstm",
+          "repository": "openai/baselines",
+          "score": 231.7743
+        },
+        {
+          "func_name": "BasicConvLSTMCell.state_size",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 178.6124
+        },
+        {
+          "func_name": "initialize_rnn_state",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 175.6255
+        },
+        {
+          "func_name": "common_arg_parser",
+          "repository": "openai/baselines",
+          "score": 117.8995
+        },
+        {
+          "func_name": "Executor.fork",
+          "repository": "trailofbits/manticore",
+          "score": 109.5349
+        }
+      ]
+    },
+    {
+      "query": "If you want to register your own network outside models.py, you just need:\n\n    Usage Example:\n    -------------\n    from baselines.common.models import register\n    @register(\"your_network_name\")\n    def your_network_define(**net_kwargs):\n        ...\n        return network_fn",
+      "gold_func": "get_network_builder",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "register_admin_models",
+          "repository": "idlesign/django-siteprefs",
+          "score": 44.669
+        },
+        {
+          "func_name": "Plugin.register",
+          "repository": "klen/muffin-peewee",
+          "score": 43.6691
+        },
+        {
+          "func_name": "autodiscover_siteprefs",
+          "repository": "idlesign/django-siteprefs",
+          "score": 39.5142
+        },
+        {
+          "func_name": "register",
+          "repository": "algolia/algoliasearch-django",
+          "score": 39.1206
+        },
+        {
+          "func_name": "Cpu.read_register",
+          "repository": "trailofbits/manticore",
+          "score": 37.8632
+        }
+      ]
+    },
+    {
+      "query": "This model takes as input an observation and returns values of all actions.\n\n    Parameters\n    ----------\n    hiddens: [int]\n        list of sizes of hidden layers\n    layer_norm: bool\n        if true applies layer normalization for every layer\n        as described in https://arxiv.org/abs/1607.06450\n\n    Returns\n    -------\n    q_func: function\n        q_function for DQN algorithm.",
+      "gold_func": "mlp",
+      "gold_repo": "openai/baselines",
+      "rank": 3,
+      "top5": [
+        {
+          "func_name": "merge_networks",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 46.614
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 42.7744
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 40.5482
+        },
+        {
+          "func_name": "get_layers_with_name",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 37.2384
+        },
+        {
+          "func_name": "Layer.print_layers",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 36.5259
+        }
+      ]
+    },
+    {
+      "query": "Create a wrapped, monitored SubprocVecEnv for Atari and MuJoCo.",
+      "gold_func": "make_vec_env",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "Model.setup_session",
+          "repository": "tensorforce/tensorforce",
+          "score": 14.4368
+        },
+        {
+          "func_name": "Model.close",
+          "repository": "tensorforce/tensorforce",
+          "score": 13.3054
+        },
+        {
+          "func_name": "_getTPClass",
+          "repository": "numenta/nupic",
+          "score": 12.758
+        },
+        {
+          "func_name": "angle_wrap",
+          "repository": "waqasbhatti/astrobase",
+          "score": 12.7487
+        },
+        {
+          "func_name": "GoogleCloudProvider.submit",
+          "repository": "Parsl/parsl",
+          "score": 12.5126
+        }
+      ]
+    },
+    {
+      "query": "Create a wrapped, monitored gym.Env for MuJoCo.",
+      "gold_func": "make_mujoco_env",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "make_mujoco_env",
+          "repository": "openai/baselines",
+          "score": 26.3083
+        },
+        {
+          "func_name": "get_wrapper_by_name",
+          "repository": "openai/baselines",
+          "score": 18.8276
+        },
+        {
+          "func_name": "command",
+          "repository": "refenv/cijoe",
+          "score": 15.6774
+        },
+        {
+          "func_name": "pull",
+          "repository": "refenv/cijoe",
+          "score": 14.965
+        },
+        {
+          "func_name": "Model.setup_session",
+          "repository": "tensorforce/tensorforce",
+          "score": 14.4368
+        }
+      ]
+    },
+    {
+      "query": "Create an argparse.ArgumentParser for run_mujoco.py.",
+      "gold_func": "common_arg_parser",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "BaseCommand.create_parser",
+          "repository": "Contraz/demosys-py",
+          "score": 13.155
+        },
+        {
+          "func_name": "Command.create_entrypoint",
+          "repository": "Contraz/demosys-py",
+          "score": 11.558
+        },
+        {
+          "func_name": "save_to_well_known_file",
+          "repository": "googleapis/oauth2client",
+          "score": 11.0373
+        },
+        {
+          "func_name": "createNetwork",
+          "repository": "numenta/nupic",
+          "score": 10.7712
+        },
+        {
+          "func_name": "create_user",
+          "repository": "nephila/djangocms-installer",
+          "score": 10.6302
+        }
+      ]
+    },
+    {
+      "query": "Parse arguments not consumed by arg parser into a dicitonary",
+      "gold_func": "parse_unknown_args",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "parse_args",
+          "repository": "DataBiosphere/dsub",
+          "score": 30.2824
+        },
+        {
+          "func_name": "Mixin.parse_args",
+          "repository": "lesscpy/lesscpy",
+          "score": 22.4505
+        },
+        {
+          "func_name": "main",
+          "repository": "mwgielen/jackal",
+          "score": 22.1843
+        },
+        {
+          "func_name": "ArgParser.find_args",
+          "repository": "Jaymon/captain",
+          "score": 18.8646
+        },
+        {
+          "func_name": "nmap_discover",
+          "repository": "mwgielen/jackal",
+          "score": 18.5989
+        }
+      ]
+    }
+  ]
+}

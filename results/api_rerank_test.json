@@ -1,0 +1,304 @@
+{
+  "metrics": {
+    "queries": 19785,
+    "mrr_at_k": 0.4262149255287997,
+    "recall_at_k": 0.6772302249178671,
+    "k": 10,
+    "method": "rrf+api_rerank",
+    "split": "test",
+    "beta": 0.1,
+    "api_queries": 808,
+    "lexical_weight": 0.5,
+    "semantic_weight": 0.5,
+    "rrf_k": 10,
+    "api_subset_mrr_at_k": 0.4826889831840327,
+    "api_subset_recall_at_k": 0.7202970297029703,
+    "base_api_subset_mrr_at_k": 0.47668307009272354,
+    "base_api_subset_recall_at_k": 0.7202970297029703,
+    "api_subset_mrr_delta": 0.006,
+    "api_subset_recall_delta": 0.0
+  },
+  "examples": [
+    {
+      "query": "``modular_squareroot_in_FQ2(x)`` returns the value ``y`` such that ``y**2 % q == x``,",
+      "mentions": [
+        "modular_squareroot_in_fq2"
+      ],
+      "top5": [
+        {
+          "id": "00466d619f3dccbf",
+          "api_score": 0.0
+        },
+        {
+          "id": "a175d60b3fd10adb",
+          "api_score": 0.0
+        },
+        {
+          "id": "25e39c7a48dfc21e",
+          "api_score": 0.0
+        },
+        {
+          "id": "80fde47906309122",
+          "api_score": 1.0
+        },
+        {
+          "id": "823af03359005f7a",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "statement : RELATE instance_name TO instance_name ACROSS rel_id USING instance_name",
+      "mentions": [
+        "instance_name",
+        "rel_id"
+      ],
+      "top5": [
+        {
+          "id": "0051ca844335d0a9",
+          "api_score": 0.0
+        },
+        {
+          "id": "6d3ad1b2cb892284",
+          "api_score": 0.0
+        },
+        {
+          "id": "324fff04452c80d6",
+          "api_score": 0.0
+        },
+        {
+          "id": "ab949110fd4d9a9c",
+          "api_score": 0.0
+        },
+        {
+          "id": "f1a7056dff366244",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Return all the sub-span including self._span.",
+      "mentions": [
+        "self._span"
+      ],
+      "top5": [
+        {
+          "id": "23d90e1bca3799d0",
+          "api_score": 0.0
+        },
+        {
+          "id": "5700dc340d939d76",
+          "api_score": 0.0
+        },
+        {
+          "id": "44d6a4830fc30394",
+          "api_score": 0.0
+        },
+        {
+          "id": "2d2eb1340da51c1b",
+          "api_score": 0.0
+        },
+        {
+          "id": "66150e96f8cf235d",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Workaround to get timeout in the ATMT.timeout class method.",
+      "mentions": [
+        "atmt.timeout"
+      ],
+      "top5": [
+        {
+          "id": "0095c02bb808d0a3",
+          "api_score": 0.0
+        },
+        {
+          "id": "fea5bd71d7df45a1",
+          "api_score": 0.0
+        },
+        {
+          "id": "7a3472b6e6903428",
+          "api_score": 0.0
+        },
+        {
+          "id": "a1e71845671c02f7",
+          "api_score": 0.0
+        },
+        {
+          "id": "e3b22005ed38538c",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "get version by way of sregistry.version, returns a",
+      "mentions": [
+        "sregistry.version"
+      ],
+      "top5": [
+        {
+          "id": "00b33ee6930d8f8d",
+          "api_score": 0.0
+        },
+        {
+          "id": "77e41c720e563377",
+          "api_score": 0.0
+        },
+        {
+          "id": "fda4c9e6f698d979",
+          "api_score": 0.0
+        },
+        {
+          "id": "c0d614b7fc9a0155",
+          "api_score": 0.0
+        },
+        {
+          "id": "9f64071a8a2045b8",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Download remote .tar.bz file.",
+      "mentions": [
+        "tar.bz"
+      ],
+      "top5": [
+        {
+          "id": "4fbb2999acf36f09",
+          "api_score": 0.0
+        },
+        {
+          "id": "40ba0a6eb71010d5",
+          "api_score": 0.0
+        },
+        {
+          "id": "b9d2ffe823161b54",
+          "api_score": 0.0
+        },
+        {
+          "id": "24133fd3806c0b8c",
+          "api_score": 0.0
+        },
+        {
+          "id": "e7e8196bc0f3784a",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Execute command with os.popen and return output.",
+      "mentions": [
+        "os.popen"
+      ],
+      "top5": [
+        {
+          "id": "68ac134b690a625f",
+          "api_score": 0.0
+        },
+        {
+          "id": "af3c44d1876e90d4",
+          "api_score": 1.0
+        },
+        {
+          "id": "2204736a6d0cd1b5",
+          "api_score": 0.0
+        },
+        {
+          "id": "b6b470f534441ba2",
+          "api_score": 1.0
+        },
+        {
+          "id": "01e69fcc3ee305e8",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "Create a crash handler, typically setting sys.excepthook to it.",
+      "mentions": [
+        "sys.excepthook"
+      ],
+      "top5": [
+        {
+          "id": "0253c573c38a575c",
+          "api_score": 0.0
+        },
+        {
+          "id": "7e79ad36159de45f",
+          "api_score": 0.0
+        },
+        {
+          "id": "0d00880929b3e4d1",
+          "api_score": 0.0
+        },
+        {
+          "id": "34b1286577f9cb3a",
+          "api_score": 0.0
+        },
+        {
+          "id": "f46d3f3f6e6a8164",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": ":param file_inp:     a `filename` or ``sys.stdin``?",
+      "mentions": [
+        "sys.stdin"
+      ],
+      "top5": [
+        {
+          "id": "693ac5655cb0b5be",
+          "api_score": 0.0
+        },
+        {
+          "id": "d28d882dd15da6a4",
+          "api_score": 0.0
+        },
+        {
+          "id": "7e02b86353b564f8",
+          "api_score": 0.0
+        },
+        {
+          "id": "8c0c135fe9313048",
+          "api_score": 0.0
+        },
+        {
+          "id": "34b1286577f9cb3a",
+          "api_score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "alternative to os.chown.",
+      "mentions": [
+        "os.chown"
+      ],
+      "top5": [
+        {
+          "id": "03799883e78f9ba2",
+          "api_score": 0.0
+        },
+        {
+          "id": "6c1066555b0c1451",
+          "api_score": 0.0
+        },
+        {
+          "id": "13ebbc0c59901240",
+          "api_score": 0.0
+        },
+        {
+          "id": "899d9c29b15122a4",
+          "api_score": 0.0
+        },
+        {
+          "id": "d4bf8eeb13f07bed",
+          "api_score": 0.0
+        }
+      ]
+    }
+  ]
+}

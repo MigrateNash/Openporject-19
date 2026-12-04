@@ -1,0 +1,419 @@
+{
+  "stress_queries": 25,
+  "k": 10,
+  "metrics": {
+    "bm25": {
+      "queries": 25,
+      "mrr_at_k": 0.729047619047619,
+      "recall_at_k": 0.92,
+      "k": 10
+    },
+    "semantic": {
+      "queries": 25,
+      "mrr_at_k": 0.605,
+      "recall_at_k": 0.84,
+      "k": 10
+    },
+    "rrf": {
+      "queries": 25,
+      "mrr_at_k": 0.7703809523809524,
+      "recall_at_k": 0.96,
+      "k": 10
+    },
+    "rrf_api_0.1": {
+      "queries": 25,
+      "mrr_at_k": 0.9,
+      "recall_at_k": 0.96,
+      "k": 10
+    },
+    "rrf_api_0.2": {
+      "queries": 25,
+      "mrr_at_k": 0.92,
+      "recall_at_k": 0.96,
+      "k": 10
+    },
+    "rrf_api_0.5": {
+      "queries": 25,
+      "mrr_at_k": 0.9257142857142857,
+      "recall_at_k": 1.0,
+      "k": 10
+    }
+  },
+  "per_query": [
+    {
+      "id": "90912f3105549984",
+      "query": "Use match1 to extract the video ID from a URL.",
+      "api": "match1",
+      "gold_func": "YouTube.get_vid_from_url",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 4,
+        "semantic": 1,
+        "rrf": 2,
+        "rrf_api_0.1": 2,
+        "rrf_api_0.2": 2,
+        "rrf_api_0.5": 2
+      }
+    },
+    {
+      "id": "8c9aeb543a8b22c3",
+      "query": "Use json.loads to parse the Dailymotion video information.",
+      "api": "json.loads",
+      "gold_func": "dailymotion_download",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "0b603b059a0dceaf",
+      "query": "Use log.wtf to log an error while downloading a Sina video by vid.",
+      "api": "log.wtf",
+      "gold_func": "sina_download_by_vid",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "a13b0973e512f27e",
+      "query": "Call url_info to fetch the Sina video information for a vkey.",
+      "api": "url_info",
+      "gold_func": "sina_download_by_vkey",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "df07fd0cbddbd16a",
+      "query": "Use get_content to download a CBS video by URL.",
+      "api": "get_content",
+      "gold_func": "cbs_download",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "96fd4fcc2f95b9e0",
+      "query": "Use re.search to extract the video ID from a live.qq.com URL.",
+      "api": "re.search",
+      "gold_func": "QiE.get_vid_from_url",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "e4455bd4adc83809",
+      "query": "Use sys.stderr.write to print a log message to standard error.",
+      "api": "sys.stderr.write",
+      "gold_func": "print_log",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "6a3074c455b1724b",
+      "query": "Use sys.exit to print an error log message and exit.",
+      "api": "sys.exit",
+      "gold_func": "e",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "a11b21b2675f37e8",
+      "query": "Use random.random to build a video URL from a video ID.",
+      "api": "random.random",
+      "gold_func": "get_video_url_from_video_id",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "34b6a2db9291ac39",
+      "query": "Use text.translate to convert a string to a valid filename.",
+      "api": "text.translate",
+      "gold_func": "legitimize",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 0,
+        "rrf": 3,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "c75e85faec6ede05",
+      "query": "Use struct.unpack to get the terminal width and height.",
+      "api": "struct.unpack",
+      "gold_func": "get_terminal_size",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "81fa35ff67b463d8",
+      "query": "Use parse.parse_qs to parse a URL query parameter.",
+      "api": "parse.parse_qs",
+      "gold_func": "parse_query_param",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "87d1e653e3c1840a",
+      "query": "Use os.path.join to build the object path when checking whether new files were uploaded.",
+      "api": "os.path.join",
+      "gold_func": "GoogleCloudStorageUploadSessionCompleteSensor.is_bucket_updated",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 2,
+        "semantic": 0,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "0f6c529d88688eb0",
+      "query": "Use sys._current_frames.items to print stack traces when receiving SIGQUIT.",
+      "api": "sys._current_frames.items",
+      "gold_func": "sigquit_handler",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 3,
+        "rrf": 2,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "07d19867abbbd5d0",
+      "query": "Use dag.get_task to find unmet dependencies for a task instance.",
+      "api": "dag.get_task",
+      "gold_func": "task_failed_deps",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 2,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "072b0ea81bcf05a7",
+      "query": "Use DagRun.find to return the state of a DagRun.",
+      "api": "DagRun.find",
+      "gold_func": "dag_state",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 0,
+        "semantic": 1,
+        "rrf": 5,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "1dd760a179235923",
+      "query": "Use os.environ.copy to run a bash command in a temporary directory.",
+      "api": "os.environ.copy",
+      "gold_func": "BashOperator.execute",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "b6c2d4d9751c900f",
+      "query": "Use connection.parse_from_uri to create a database connection from a URI.",
+      "api": "connection.parse_from_uri",
+      "gold_func": "CloudSqlDatabaseHook.create_connection",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "8d4882ee1aa642d4",
+      "query": "Use requests.Session to return an HTTP session.",
+      "api": "requests.Session",
+      "gold_func": "HttpHook.get_conn",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 2,
+        "semantic": 8,
+        "rrf": 4,
+        "rrf_api_0.1": 2,
+        "rrf_api_0.2": 2,
+        "rrf_api_0.5": 2
+      }
+    },
+    {
+      "id": "213f6943f9fec168",
+      "query": "Use response.raise_for_status to raise on non-2XX HTTP status codes.",
+      "api": "response.raise_for_status",
+      "gold_func": "HttpHook.check_response",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "9730a7f810aa6b8e",
+      "query": "Use hook.load_file to upload a file to Azure Blob Storage.",
+      "api": "hook.load_file",
+      "gold_func": "FileToWasbOperator.execute",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 3,
+        "semantic": 6,
+        "rrf": 3,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "353135c7aaa2e447",
+      "query": "Use cursor.execute to get a pandas dataframe from a SQL query.",
+      "api": "cursor.execute",
+      "gold_func": "PrestoHook.get_pandas_df",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "440997d5ff608d8f",
+      "query": "Use base64.b64encode to encode model evaluation data.",
+      "api": "base64.b64encode",
+      "gold_func": "create_evaluate_ops",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 7,
+        "semantic": 0,
+        "rrf": 7,
+        "rrf_api_0.1": 2,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "8da94fe01a7e6f20",
+      "query": "Use dt.datetime.utcnow to get the current UTC date and time.",
+      "api": "dt.datetime.utcnow",
+      "gold_func": "utcnow",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "rrf_api_0.1": 1,
+        "rrf_api_0.2": 1,
+        "rrf_api_0.5": 1
+      }
+    },
+    {
+      "id": "9b23ee1022ecc7f7",
+      "query": "Use conn.extra_dejson.get to fetch connection parameters as a dict.",
+      "api": "conn.extra_dejson.get",
+      "gold_func": "SnowflakeHook._get_conn_params",
+      "gold_has_api": true,
+      "ranks": {
+        "bm25": 0,
+        "semantic": 0,
+        "rrf": 0,
+        "rrf_api_0.1": 0,
+        "rrf_api_0.2": 0,
+        "rrf_api_0.5": 7
+      }
+    }
+  ]
+}

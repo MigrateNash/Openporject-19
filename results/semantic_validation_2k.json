@@ -1,0 +1,348 @@
+{
+  "metrics": {
+    "queries": 500,
+    "mrr_at_k": 0.43106349206349204,
+    "recall_at_k": 0.702,
+    "k": 10,
+    "method": "unixcoder_mean_pool_cosine",
+    "model": "D:\\dsproject\\dataanalytics\\code_search\\models\\unixcoder-base",
+    "device": "cpu",
+    "split": "validation",
+    "candidates": 2000,
+    "encode_seconds": 257.3,
+    "mean_query_ms": 0.03,
+    "p95_query_ms": 0.04
+  },
+  "examples": [
+    {
+      "query": "Save model to a pickle located at `path`",
+      "gold_func": "ActWrapper.save_act",
+      "gold_repo": "openai/baselines",
+      "rank": 3,
+      "top5": [
+        {
+          "func_name": "load_npy_to_any",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.5368
+        },
+        {
+          "func_name": "RolloutWorker.save_policy",
+          "repository": "openai/baselines",
+          "score": 0.5158
+        },
+        {
+          "func_name": "ActWrapper.save_act",
+          "repository": "openai/baselines",
+          "score": 0.4942
+        },
+        {
+          "func_name": "Model._getModelPickleFilePath",
+          "repository": "numenta/nupic",
+          "score": 0.4847
+        },
+        {
+          "func_name": "relatively_safe_pickle_dump",
+          "repository": "openai/baselines",
+          "score": 0.4551
+        }
+      ]
+    },
+    {
+      "query": "CNN from Nature paper.",
+      "gold_func": "nature_cnn",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "DataGenerator.getTotaln",
+          "repository": "numenta/nupic",
+          "score": 0.2648
+        },
+        {
+          "func_name": "process_sentence",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.2604
+        },
+        {
+          "func_name": "KNNAnomalyClassifierRegion._labelListToCategoryNumber",
+          "repository": "numenta/nupic",
+          "score": 0.2469
+        },
+        {
+          "func_name": "runIoThroughNupic",
+          "repository": "numenta/nupic",
+          "score": 0.2426
+        },
+        {
+          "func_name": "nupicBindingsPrereleaseInstalled",
+          "repository": "numenta/nupic",
+          "score": 0.2423
+        }
+      ]
+    },
+    {
+      "query": "Stack of fully-connected layers to be used in a policy / q-function approximator",
+      "gold_func": "mlp",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 0.4705
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 0.4293
+        },
+        {
+          "func_name": "KFAC.tf_step",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3937
+        },
+        {
+          "func_name": "Baseline.tf_loss",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3905
+        },
+        {
+          "func_name": "sigmoid_cross_entropy",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.3863
+        }
+      ]
+    },
+    {
+      "query": "Builds LSTM (Long-Short Term Memory) network to be used in a policy.",
+      "gold_func": "lstm",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "lstm",
+          "repository": "openai/baselines",
+          "score": 0.4362
+        },
+        {
+          "func_name": "createNetwork",
+          "repository": "numenta/nupic",
+          "score": 0.4087
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 0.405
+        },
+        {
+          "func_name": "BasicConvLSTMCell.state_size",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.3993
+        },
+        {
+          "func_name": "KNNClassifier.getOverlaps",
+          "repository": "numenta/nupic",
+          "score": 0.3683
+        }
+      ]
+    },
+    {
+      "query": "If you want to register your own network outside models.py, you just need:",
+      "gold_func": "get_network_builder",
+      "gold_repo": "openai/baselines",
+      "rank": 3,
+      "top5": [
+        {
+          "func_name": "getSwarmModelParams",
+          "repository": "numenta/nupic",
+          "score": 0.3509
+        },
+        {
+          "func_name": "WorkerAgentGenerator",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3474
+        },
+        {
+          "func_name": "get_network_builder",
+          "repository": "openai/baselines",
+          "score": 0.3455
+        },
+        {
+          "func_name": "HTMPredictionModel._deSerializeExtraData",
+          "repository": "numenta/nupic",
+          "score": 0.3308
+        },
+        {
+          "func_name": "SavableComponent.restore",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3299
+        }
+      ]
+    },
+    {
+      "query": "This model takes as input an observation and returns values of all actions.",
+      "gold_func": "mlp",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "SDRClassifier.infer",
+          "repository": "numenta/nupic",
+          "score": 0.462
+        },
+        {
+          "func_name": "predictionExtent",
+          "repository": "numenta/nupic",
+          "score": 0.4355
+        },
+        {
+          "func_name": "MemoryModel.tf_import_experience",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.4339
+        },
+        {
+          "func_name": "choice_action_by_probs",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.421
+        },
+        {
+          "func_name": "QDemoModel.tf_import_demo_experience",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3918
+        }
+      ]
+    },
+    {
+      "query": "Create a wrapped, monitored SubprocVecEnv for Atari and MuJoCo.",
+      "gold_func": "make_vec_env",
+      "gold_repo": "openai/baselines",
+      "rank": 4,
+      "top5": [
+        {
+          "func_name": "make_mujoco_env",
+          "repository": "openai/baselines",
+          "score": 0.3266
+        },
+        {
+          "func_name": "QDemoModel.demo_update",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3217
+        },
+        {
+          "func_name": "Model.setup_session",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3041
+        },
+        {
+          "func_name": "make_vec_env",
+          "repository": "openai/baselines",
+          "score": 0.2922
+        },
+        {
+          "func_name": "MetricsManager.__constructMetricsModules",
+          "repository": "numenta/nupic",
+          "score": 0.2904
+        }
+      ]
+    },
+    {
+      "query": "Create a wrapped, monitored gym.Env for MuJoCo.",
+      "gold_func": "make_mujoco_env",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "make_mujoco_env",
+          "repository": "openai/baselines",
+          "score": 0.3747
+        },
+        {
+          "func_name": "TemporalMemoryMonitorMixin.mmGetMetricFromTrace",
+          "repository": "numenta/nupic",
+          "score": 0.3139
+        },
+        {
+          "func_name": "cached_make_env",
+          "repository": "openai/baselines",
+          "score": 0.3132
+        },
+        {
+          "func_name": "QDemoModel.demo_update",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3089
+        },
+        {
+          "func_name": "Model.setup_session",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3014
+        }
+      ]
+    },
+    {
+      "query": "Create an argparse.ArgumentParser for run_mujoco.py.",
+      "gold_func": "common_arg_parser",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "runExperiment",
+          "repository": "numenta/nupic",
+          "score": 0.3935
+        },
+        {
+          "func_name": "setup",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.3858
+        },
+        {
+          "func_name": "loadExperimentDescriptionScriptFromDir",
+          "repository": "numenta/nupic",
+          "score": 0.3701
+        },
+        {
+          "func_name": "loadExperiment",
+          "repository": "numenta/nupic",
+          "score": 0.337
+        },
+        {
+          "func_name": "MemoryModel.as_local_model",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.327
+        }
+      ]
+    },
+    {
+      "query": "Parse arguments not consumed by arg parser into a dicitonary",
+      "gold_func": "parse_unknown_args",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "UE4Environment.execute",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.335
+        },
+        {
+          "func_name": "BaseSchemaGenerator.parse_docstring",
+          "repository": "encode/starlette",
+          "score": 0.3039
+        },
+        {
+          "func_name": "MemoryModel.tf_discounted_cumulative_reward",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.2962
+        },
+        {
+          "func_name": "Model.observe",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.2961
+        },
+        {
+          "func_name": "MetaParameterRecorder.build_metagraph_list",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.2928
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "categories": {
+    "api": {
+      "validation_queries": 710,
+      "best": {
+        "lexical_weight": 0.4,
+        "rrf_k": 5,
+        "queries": 710,
+        "mrr_at_k": 0.5045763469707132,
+        "recall_at_k": 0.7492957746478873,
+        "k": 10
+      }
+    },
+    "short": {
+      "validation_queries": 9723,
+      "best": {
+        "lexical_weight": 0.5,
+        "rrf_k": 5,
+        "queries": 9723,
+        "mrr_at_k": 0.38622971386778854,
+        "recall_at_k": 0.6265555898385272,
+        "k": 10
+      }
+    },
+    "medium": {
+      "validation_queries": 8925,
+      "best": {
+        "lexical_weight": 0.5,
+        "rrf_k": 5,
+        "queries": 8925,
+        "mrr_at_k": 0.4685982392957183,
+        "recall_at_k": 0.7035294117647058,
+        "k": 10
+      }
+    },
+    "long": {
+      "validation_queries": 96,
+      "best": {
+        "lexical_weight": 0.6,
+        "rrf_k": 5,
+        "queries": 96,
+        "mrr_at_k": 0.582576884920635,
+        "recall_at_k": 0.7604166666666666,
+        "k": 10
+      }
+    }
+  },
+  "test_overall": {
+    "queries": 19785,
+    "mrr_at_k": 0.430448371581806,
+    "recall_at_k": 0.6740965377811473,
+    "k": 10
+  },
+  "test_per_category": {
+    "api": {
+      "queries": 780,
+      "mrr_at_k": 0.48774013024013024,
+      "recall_at_k": 0.7217948717948718,
+      "k": 10,
+      "config": {
+        "lexical_weight": 0.4,
+        "rrf_k": 5,
+        "queries": 710,
+        "mrr_at_k": 0.5045763469707132,
+        "recall_at_k": 0.7492957746478873,
+        "k": 10
+      }
+    },
+    "short": {
+      "queries": 9814,
+      "mrr_at_k": 0.3863505649525621,
+      "recall_at_k": 0.6313429794171591,
+      "k": 10,
+      "config": {
+        "lexical_weight": 0.5,
+        "rrf_k": 5,
+        "queries": 9723,
+        "mrr_at_k": 0.38622971386778854,
+        "recall_at_k": 0.6265555898385272,
+        "k": 10
+      }
+    },
+    "medium": {
+      "queries": 9149,
+      "mrr_at_k": 0.4719788093763392,
+      "recall_at_k": 0.714832222100776,
+      "k": 10,
+      "config": {
+        "lexical_weight": 0.5,
+        "rrf_k": 5,
+        "queries": 8925,
+        "mrr_at_k": 0.4685982392957183,
+        "recall_at_k": 0.7035294117647058,
+        "k": 10
+      }
+    },
+    "long": {
+      "queries": 42,
+      "mrr_at_k": 0.623932350718065,
+      "recall_at_k": 0.9047619047619048,
+      "k": 10,
+      "config": {
+        "lexical_weight": 0.6,
+        "rrf_k": 5,
+        "queries": 96,
+        "mrr_at_k": 0.582576884920635,
+        "recall_at_k": 0.7604166666666666,
+        "k": 10
+      }
+    }
+  },
+  "fixed_0.5_k10": {
+    "queries": 19785,
+    "mrr_at_k": 0.4259696499271935,
+    "recall_at_k": 0.6772302249178671,
+    "k": 10
+  },
+  "test_queries": 19785,
+  "validation_queries": 19454
+}

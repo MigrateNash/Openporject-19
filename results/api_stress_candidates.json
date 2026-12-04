@@ -1,0 +1,1256 @@
+[
+  {
+    "id": "90912f3105549984",
+    "query": "Extracts video ID from URL.",
+    "func_name": "YouTube.get_vid_from_url",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/youtube.py",
+    "api": "match1",
+    "apis": [
+      "match1",
+      "parse_query_param"
+    ],
+    "code": "def get_vid_from_url(url):\n        return match1(url, r'youtu\\.be/([^?/]+)') or \\\n          match1(url, r'youtube\\.com/embed/([^/?]+)') or \\\n          match1(url, r'youtube\\.com/v/([^/?]+)') or \\\n          match1(url, r'youtube\\.com/watch/([^/?]+)') or \\\n          parse_query_param(url, 'v') or \\\n          parse_query_param(parse_query_param(url, 'u'), 'v')"
+  },
+  {
+    "id": "8c9aeb543a8b22c3",
+    "query": "Downloads Dailymotion videos by URL.",
+    "func_name": "dailymotion_download",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/dailymotion.py",
+    "api": "json.loads",
+    "apis": [
+      "get_content",
+      "json.loads",
+      "unicodize",
+      "url_info",
+      "print_info",
+      "rebuilt_url",
+      "match1",
+      "download_urls"
+    ],
+    "code": "def dailymotion_download(url, output_dir='.', merge=True, info_only=False, **kwargs):\n\n    html = get_content(rebuilt_url(url))\n    info = json.loads(match1(html, r'qualities\":({.+?}),\"'))\n    title = match1(html, r'\"video_title\"\\s*:\\s*\"([^\"]+)\"') or \\\n            match1(html, r'\"title\"\\s*:\\s*\"([^\"]+)\"')\n    title = unicodize(title)\n\n    for quality in ['1080','720','480','380','240','144','auto']:\n        try:\n            real_url = info[quality][1][\"url\"]\n            if real_url:\n                break\n        except KeyError:\n            pass\n\n    mime, ext, size = url_info(real_url)\n\n    print_info(site_info, title, mime, size)\n    if not info_only:\n        download_urls([real_url], title, ext, size, output_dir=output_dir, merge=merge)"
+  },
+  {
+    "id": "0b603b059a0dceaf",
+    "query": "Downloads a Sina video by its unique vid.",
+    "func_name": "sina_download_by_vid",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/sina.py",
+    "api": "log.wtf",
+    "apis": [
+      "api_req",
+      "video_info",
+      "print_info",
+      "log.wtf",
+      "download_urls"
+    ],
+    "code": "def sina_download_by_vid(vid, title=None, output_dir='.', merge=True, info_only=False):\n    xml = api_req(vid)\n    urls, name, size = video_info(xml)\n    if urls is None:\n        log.wtf(name)\n    title = name\n    print_info(site_info, title, 'flv', size)\n    if not info_only:\n        download_urls(urls, title, 'flv', size, output_dir = output_dir, merge = merge)"
+  },
+  {
+    "id": "a13b0973e512f27e",
+    "query": "Downloads a Sina video by its unique vkey.",
+    "func_name": "sina_download_by_vkey",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/sina.py",
+    "api": "url_info",
+    "apis": [
+      "url_info",
+      "print_info",
+      "download_urls"
+    ],
+    "code": "def sina_download_by_vkey(vkey, title=None, output_dir='.', merge=True, info_only=False):\n\n    url = 'http://video.sina.com/v/flvideo/%s_0.flv' % vkey\n    type, ext, size = url_info(url)\n\n    print_info(site_info, title, 'flv', size)\n    if not info_only:\n        download_urls([url], title, 'flv', size, output_dir = output_dir, merge = merge)"
+  },
+  {
+    "id": "4add8beb280e7ecb",
+    "query": "Downloads Sina videos by URL.",
+    "func_name": "sina_download",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/sina.py",
+    "api": "match1.split",
+    "apis": [
+      "match1",
+      "sina_zxt",
+      "get_content",
+      "sina_download_by_vid",
+      "sina_download_by_vkey",
+      "match1.split"
+    ],
+    "code": "def sina_download(url, output_dir='.', merge=True, info_only=False, **kwargs):\n    if 'news.sina.com.cn/zxt' in url:\n        sina_zxt(url, output_dir=output_dir, merge=merge, info_only=info_only, **kwargs)\n        return\n\n    vid = match1(url, r'vid=(\\d+)')\n    if vid is None:\n        video_page = get_content(url)\n        vid = hd_vid = match1(video_page, r'hd_vid\\s*:\\s*\\'([^\\']+)\\'')\n        if hd_vid == '0':\n            vids = match1(video_page, r'[^\\w]vid\\s*:\\s*\\'([^\\']+)\\'').split('|')\n            vid = vids[-1]\n\n    if vid is None:\n        vid = match1(video_page, r'vid:\"?(\\d+)\"?')\n    if vid:\n        #title = match1(video_page, r'title\\s*:\\s*\\'([^\\']+)\\'')\n        sina_download_by_vid(vid, output_dir=output_dir, merge=merge, info_only=info_only)\n    else:\n        vkey = match1(video_page, r'vkey\\s*:\\s*\"([^\"]+)\"')\n        if vkey is None:\n            vid = match1(url, r'#(\\d+)')\n            sina_download_by_vid(vid, output_dir=output_dir, merge=merge, info_only=info_only)\n            return\n        title = match1(video_page, r'title\\s*:\\s*\"([^\"]+)\"')\n        sina_download_by_vkey(vkey, title=title, output_dir=output_dir, merge=merge, info_only=info_only)"
+  },
+  {
+    "id": "96fd4fcc2f95b9e0",
+    "query": "Extracts video ID from live.qq.com.",
+    "func_name": "QiE.get_vid_from_url",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/qie.py",
+    "api": "re.search",
+    "apis": [
+      "re.search",
+      "get_content",
+      "match1",
+      "hit.group",
+      "log.wtf",
+      "format"
+    ],
+    "code": "def get_vid_from_url(self, url):\n        hit = re.search(r'live.qq.com/(\\d+)', url)\n        if hit is not None:\n            return hit.group(1)\n        hit = re.search(r'live.qq.com/directory/match/(\\d+)', url)\n        if hit is not None:\n            return self.get_room_id_from_url(hit.group(1))\n        html = get_content(url)\n        room_id = match1(html, r'room_id\\\":(\\d+)')\n        if room_id is None:\n            log.wtf('Unknown page {}'.format(url))\n        return room_id"
+  },
+  {
+    "id": "8f968274cbdbef91",
+    "query": "Format text with color or other effects into ANSI escaped string.",
+    "func_name": "sprint",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/util/log.py",
+    "api": "format",
+    "apis": [
+      "format",
+      "join"
+    ],
+    "code": "def sprint(text, *colors):\n    return \"\\33[{}m{content}\\33[{}m\".format(\";\".join([str(color) for color in colors]), RESET, content=text) if IS_ANSI_TERMINAL and colors else text"
+  },
+  {
+    "id": "e4455bd4adc83809",
+    "query": "Print a log message to standard error.",
+    "func_name": "print_log",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/util/log.py",
+    "api": "sys.stderr.write",
+    "apis": [
+      "sys.stderr.write",
+      "sprint",
+      "format"
+    ],
+    "code": "def print_log(text, *colors):\n    sys.stderr.write(sprint(\"{}: {}\".format(script_name, text), *colors) + \"\\n\")"
+  },
+  {
+    "id": "6a3074c455b1724b",
+    "query": "Print an error log message.",
+    "func_name": "e",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/util/log.py",
+    "api": "sys.exit",
+    "apis": [
+      "print_log",
+      "sys.exit"
+    ],
+    "code": "def e(message, exit_code=None):\n    print_log(message, YELLOW, BOLD)\n    if exit_code is not None:\n        sys.exit(exit_code)"
+  },
+  {
+    "id": "a11b21b2675f37e8",
+    "query": "Splicing URLs according to video ID to get video details",
+    "func_name": "get_video_url_from_video_id",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/ixigua.py",
+    "api": "random.random",
+    "apis": [
+      "enumerate",
+      "range",
+      "random.random",
+      "format",
+      "tmp",
+      "ord",
+      "unsigned_right_shitf",
+      "url.split",
+      "t.url"
+    ],
+    "code": "def get_video_url_from_video_id(video_id):\n    # from js\n    data = [\"\"] * 256\n    for index, _ in enumerate(data):\n        t = index\n        for i in range(8):\n            t = -306674912 ^ unsigned_right_shitf(t, 1) if 1 & t else unsigned_right_shitf(t, 1)\n        data[index] = t\n\n    def tmp():\n        rand_num = random.random()\n        path = \"/video/urls/v/1/toutiao/mp4/{video_id}?r={random_num}\".format(video_id=video_id,\n                                                                              random_num=str(rand_num)[2:])\n        e = o = r = -1\n        i, a = 0, len(path)\n        while i < a:\n            e = ord(path[i])\n            i += 1\n            if e < 128:\n                r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ e)]\n            else:\n                if e < 2048:\n                    r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (192 | e >> 6 & 31))]\n                    r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (128 | 63 & e))]\n                else:\n                    if 55296 <= e < 57344:\n                        e = (1023 & e) + 64\n                        i += 1\n                        o = 1023 & t.url(i)\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (240 | e >> 8 & 7))]\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (128 | e >> 2 & 63))]\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (128 | o >> 6 & 15 | (3 & e) << 4))]\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (128 | 63 & o))]\n                    else:\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (224 | e >> 12 & 15))]\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (128 | e >> 6 & 63))]\n                        r = unsigned_right_shitf(r, 8) ^ data[255 & (r ^ (128 | 63 & e))]\n\n        return \"https://ib.365yg.com{path}&s={param}\".format(path=path, param=unsigned_right_shitf(r ^ -1, 0))\n\n    while 1:\n        url = tmp()\n        if url.split(\"=\")[-1][0] != \"-\":  # 参数s不能为负数\n            return url"
+  },
+  {
+    "id": "2014a3660fc839ca",
+    "query": "Get (branch, commit) from HEAD of a git repo.",
+    "func_name": "get_head",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/util/git.py",
+    "api": "open.read.strip",
+    "apis": [
+      "split",
+      "open.read.strip",
+      "open.read",
+      "open",
+      "os.path.join"
+    ],
+    "code": "def get_head(repo_path):\n    try:\n        ref = open(os.path.join(repo_path, '.git', 'HEAD'), 'r').read().strip()[5:].split('/')\n        branch = ref[-1]\n        commit = open(os.path.join(repo_path, '.git', *ref), 'r').read().strip()[:7]\n        return branch, commit\n    except:\n        return None"
+  },
+  {
+    "id": "34b6a2db9291ac39",
+    "query": "Converts a string to a valid filename.",
+    "func_name": "legitimize",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/util/fs.py",
+    "api": "text.translate",
+    "apis": [
+      "detect_os",
+      "text.translate",
+      "text.startswith",
+      "ord"
+    ],
+    "code": "def legitimize(text, os=detect_os()):\n\n    # POSIX systems\n    text = text.translate({\n        0: None,\n        ord('/'): '-',\n        ord('|'): '-',\n    })\n\n    # FIXME: do some filesystem detection\n    if os == 'windows' or os == 'cygwin' or os == 'wsl':\n        # Windows (non-POSIX namespace)\n        text = text.translate({\n            # Reserved in Windows VFAT and NTFS\n            ord(':'): '-',\n            ord('*'): '-',\n            ord('?'): '-',\n            ord('\\\\'): '-',\n            ord('\\\"'): '\\'',\n            # Reserved in Windows VFAT\n            ord('+'): '-',\n            ord('<'): '-',\n            ord('>'): '-',\n            ord('['): '(',\n            ord(']'): ')',\n            ord('\\t'): ' ',\n        })\n    else:\n        # *nix\n        if os == 'mac':\n            # Mac OS HFS+\n            text = text.translate({\n                ord(':'): '-',\n            })\n\n        # Remove leading .\n        if text.startswith(\".\"):\n            text = text[1:]\n\n    text = text[:80] # Trim to 82 Unicode characters long\n    return text"
+  },
+  {
+    "id": "c75e85faec6ede05",
+    "query": "Get (width, height) of the current terminal.",
+    "func_name": "get_terminal_size",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/util/term.py",
+    "api": "struct.unpack",
+    "apis": [
+      "struct.unpack",
+      "fcntl.ioctl"
+    ],
+    "code": "def get_terminal_size():\n    try:\n        import fcntl, termios, struct # fcntl module only available on Unix\n        return struct.unpack('hh', fcntl.ioctl(1, termios.TIOCGWINSZ, '1234'))\n    except:\n        return (40, 80)"
+  },
+  {
+    "id": "df07fd0cbddbd16a",
+    "query": "Downloads CBS videos by URL.",
+    "func_name": "cbs_download",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/cbs.py",
+    "api": "get_content",
+    "apis": [
+      "get_content",
+      "match1",
+      "theplatform_download_by_pid"
+    ],
+    "code": "def cbs_download(url, output_dir='.', merge=True, info_only=False, **kwargs):\n\n    html = get_content(url)\n    pid = match1(html, r'video\\.settings\\.pid\\s*=\\s*\\'([^\\']+)\\'')\n    title = match1(html, r'video\\.settings\\.title\\s*=\\s*\\\"([^\\\"]+)\\\"')\n\n    theplatform_download_by_pid(pid, title, output_dir=output_dir, merge=merge, info_only=info_only)"
+  },
+  {
+    "id": "b54b6bc32f44b7eb",
+    "query": "str, str, str, bool, bool ->None",
+    "func_name": "acfun_download_by_vid",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/extractors/acfun.py",
+    "api": "json.loads",
+    "apis": [
+      "json.loads",
+      "get_content",
+      "sina_download_by_vid",
+      "youku_download_by_vid",
+      "get_filename",
+      "get_srt_json",
+      "tudou_download_by_iid",
+      "open",
+      "x.write",
+      "qq_download_by_vid",
+      "os.path.join",
+      "letvcloud_download_by_vu"
+    ],
+    "code": "def acfun_download_by_vid(vid, title, output_dir='.', merge=True, info_only=False, **kwargs):\n\n    #first call the main parasing API\n    info = json.loads(get_content('http://www.acfun.cn/video/getVideo.aspx?id=' + vid))\n\n    sourceType = info['sourceType']\n\n    #decide sourceId to know which extractor to use\n    if 'sourceId' in info: sourceId = info['sourceId']\n    # danmakuId = info['danmakuId']\n\n    #call extractor decided by sourceId\n    if sourceType == 'sina':\n        sina_download_by_vid(sourceId, title, output_dir=output_dir, merge=merge, info_only=info_only)\n    elif sourceType == 'youku':\n        youku_download_by_vid(sourceId, title=title, output_dir=output_dir, merge=merge, info_only=info_only, **kwargs)\n    elif sourceType == 'tudou':\n        tudou_download_by_iid(sourceId, title, output_dir=output_dir, merge=merge, info_only=info_only)\n    elif sourceType == 'qq':\n        qq_download_by_vid(sourceId, title, True, output_dir=output_dir, merge=merge, info_only=info_only)\n    elif sourceType == 'letv':\n        letvcloud_download_by_vu(sourceId, '2d8c027396', title, output_dir=output_dir, merge=merge, info_only=info_only)\n    elif sourceType == 'zhuzhan':\n        #As in Jul.28.2016, Acfun is using embsig to anti hotlink so we need to pass this\n#In Mar. 2017 there is a dedicated ``acfun_proxy'' in youku cloud player\n#old code removed\n        url = 'http://www.acfun.cn/v/ac' + vid\n        yk_streams = youku_acfun_proxy(info['sourceId'], info['encode'], url)\n        seq = ['mp4hd3', 'mp4hd2', 'mp4hd', 'flvhd']\n        for t in seq:\n            if yk_streams.get(t):\n                preferred = yk_streams[t]\n                break\n#total_size in the json could be incorrect(F.I. 0)\n        size = 0\n        for url in preferred[0]:\n            _, _, seg_size = url_info(url)\n            size += seg_size\n#fallback to flvhd is not quite possible\n        if re.search(r'fid=[0-9A-Z\\-]*.flv', preferred[0][0]):\n            ext = 'flv'\n        else:\n            ext = 'mp4'\n        print_info(site_info, title, ext, size)\n        if not info_only:\n            download_urls(preferred[0], title, ext, size, output_dir=output_dir, merge=merge)\n    else:\n        raise NotImplementedError(sourceType)\n\n    if not info_only and not dry_run:\n        if not kwargs['caption']:\n            print('Skipping danmaku.')\n            return\n        try:\n            title = get_filename(title)\n            print('Downloading %s ...\\n' % (title + '.cmt.json'))\n            cmt = get_srt_json(vid)\n            with open(os.path.join(output_dir, title + '.cmt.json'), 'w', encoding='utf-8') as x:\n                x.write(cmt)\n        except:\n            pass"
+  },
+  {
+    "id": "2ba7f6c87318d757",
+    "query": "Scans through a string for substrings matched some patterns (first-subgroups only).",
+    "func_name": "match1",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "re.search",
+    "apis": [
+      "re.search",
+      "match.group",
+      "ret.append"
+    ],
+    "code": "def match1(text, *patterns):\n\n    if len(patterns) == 1:\n        pattern = patterns[0]\n        match = re.search(pattern, text)\n        if match:\n            return match.group(1)\n        else:\n            return None\n    else:\n        ret = []\n        for pattern in patterns:\n            match = re.search(pattern, text)\n            if match:\n                ret.append(match.group(1))\n        return ret"
+  },
+  {
+    "id": "81fa35ff67b463d8",
+    "query": "Parses the query string of a URL and returns the value of a parameter.",
+    "func_name": "parse_query_param",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "parse.parse_qs",
+    "apis": [
+      "parse.parse_qs",
+      "parse.urlparse"
+    ],
+    "code": "def parse_query_param(url, param):\n\n    try:\n        return parse.parse_qs(parse.urlparse(url).query)[param][0]\n    except:\n        return None"
+  },
+  {
+    "id": "d8dc446150c70fc4",
+    "query": "Decompresses data for Content-Encoding: gzip.",
+    "func_name": "ungzip",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "gzip.GzipFile",
+    "apis": [
+      "BytesIO",
+      "gzip.GzipFile",
+      "f.read"
+    ],
+    "code": "def ungzip(data):\n    from io import BytesIO\n    import gzip\n    buffer = BytesIO(data)\n    f = gzip.GzipFile(fileobj=buffer)\n    return f.read()"
+  },
+  {
+    "id": "4cff75e83fac12f9",
+    "query": "Decompresses data for Content-Encoding: deflate.",
+    "func_name": "undeflate",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "zlib.decompressobj",
+    "apis": [
+      "zlib.decompressobj",
+      "decompressobj.decompress",
+      "decompressobj.flush"
+    ],
+    "code": "def undeflate(data):\n    import zlib\n    decompressobj = zlib.decompressobj(-zlib.MAX_WBITS)\n    return decompressobj.decompress(data)+decompressobj.flush()"
+  },
+  {
+    "id": "6952a5e3102c9ec9",
+    "query": "Gets the content of a URL via sending a HTTP GET request.",
+    "func_name": "get_content",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "logging.debug",
+    "apis": [
+      "logging.debug",
+      "request.Request",
+      "urlopen_with_retry",
+      "response.read",
+      "response.getheader",
+      "cookies.add_cookie_header",
+      "req.headers.update",
+      "ungzip",
+      "match1",
+      "undeflate",
+      "data.decode"
+    ],
+    "code": "def get_content(url, headers={}, decoded=True):\n\n    logging.debug('get_content: %s' % url)\n\n    req = request.Request(url, headers=headers)\n    if cookies:\n        cookies.add_cookie_header(req)\n        req.headers.update(req.unredirected_hdrs)\n\n    response = urlopen_with_retry(req)\n    data = response.read()\n\n    # Handle HTTP compression for gzip and deflate (zlib)\n    content_encoding = response.getheader('Content-Encoding')\n    if content_encoding == 'gzip':\n        data = ungzip(data)\n    elif content_encoding == 'deflate':\n        data = undeflate(data)\n\n    # Decode the response body\n    if decoded:\n        charset = match1(\n            response.getheader('Content-Type', ''), r'charset=([\\w-]+)'\n        )\n        if charset is not None:\n            data = data.decode(charset, 'ignore')\n        else:\n            data = data.decode('utf-8', 'ignore')\n\n    return data"
+  },
+  {
+    "id": "a011caa08db1ef6c",
+    "query": "Post the content of a URL via sending a HTTP POST request.",
+    "func_name": "post_content",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "kwargs.get",
+    "apis": [
+      "kwargs.get",
+      "request.Request",
+      "urlopen_with_retry",
+      "response.read",
+      "response.getheader",
+      "logging.debug",
+      "cookies.add_cookie_header",
+      "req.headers.update",
+      "bytes",
+      "ungzip",
+      "match1",
+      "parse.urlencode"
+    ],
+    "code": "def post_content(url, headers={}, post_data={}, decoded=True, **kwargs):\n    if kwargs.get('post_data_raw'):\n        logging.debug('post_content: %s\\npost_data_raw: %s' % (url, kwargs['post_data_raw']))\n    else:\n        logging.debug('post_content: %s\\npost_data: %s' % (url, post_data))\n\n    req = request.Request(url, headers=headers)\n    if cookies:\n        cookies.add_cookie_header(req)\n        req.headers.update(req.unredirected_hdrs)\n    if kwargs.get('post_data_raw'):\n        post_data_enc = bytes(kwargs['post_data_raw'], 'utf-8')\n    else:\n        post_data_enc = bytes(parse.urlencode(post_data), 'utf-8')\n    response = urlopen_with_retry(req, data=post_data_enc)\n    data = response.read()\n\n    # Handle HTTP compression for gzip and deflate (zlib)\n    content_encoding = response.getheader('Content-Encoding')\n    if content_encoding == 'gzip':\n        data = ungzip(data)\n    elif content_encoding == 'deflate':\n        data = undeflate(data)\n\n    # Decode the response body\n    if decoded:\n        charset = match1(\n            response.getheader('Content-Type'), r'charset=([\\w-]+)'\n        )\n        if charset is not None:\n            data = data.decode(charset)\n        else:\n            data = data.decode('utf-8')\n\n    return data"
+  },
+  {
+    "id": "9eb99ca1f4a96cd5",
+    "query": "Parses host name and port number from a string.",
+    "func_name": "parse_host",
+    "repository": "soimort/you-get",
+    "path": "src/you_get/common.py",
+    "api": "parse.urlparse",
+    "apis": [
+      "parse.urlparse",
+      "re.match"
+    ],
+    "code": "def parse_host(host):\n    if re.match(r'^(\\d+)$', host) is not None:\n        return (\"0.0.0.0\", int(host))\n    if re.match(r'^(\\w+)://', host) is None:\n        host = \"//\" + host\n    o = parse.urlparse(host)\n    hostname = o.hostname or \"0.0.0.0\"\n    port = o.port or 0\n    return (hostname, port)"
+  },
+  {
+    "id": "9b23ee1022ecc7f7",
+    "query": "one method to fetch connection params as a dict",
+    "func_name": "SnowflakeHook._get_conn_params",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/snowflake_hook.py",
+    "api": "conn.extra_dejson.get",
+    "apis": [
+      "conn.extra_dejson.get",
+      "p_key.private_bytes",
+      "conn_config.pop",
+      "open",
+      "serialization.load_pem_private_key",
+      "conn.password.strip.encode",
+      "key.read",
+      "serialization.NoEncryption",
+      "default_backend",
+      "conn.password.strip"
+    ],
+    "code": "def _get_conn_params(self):\n        conn = self.get_connection(self.snowflake_conn_id)\n        account = conn.extra_dejson.get('account', None)\n        warehouse = conn.extra_dejson.get('warehouse', None)\n        database = conn.extra_dejson.get('database', None)\n        region = conn.extra_dejson.get(\"region\", None)\n        role = conn.extra_dejson.get('role', None)\n\n        conn_config = {\n            \"user\": conn.login,\n            \"password\": conn.password or '',\n            \"schema\": conn.schema or '',\n            \"database\": self.database or database or '',\n            \"account\": self.account or account or '',\n            \"warehouse\": self.warehouse or warehouse or '',\n            \"region\": self.region or region or '',\n            \"role\": self.role or role or '',\n        }\n\n        \"\"\"\n        If private_key_file is specified in the extra json, load the contents of the file as a private\n        key and specify that in the connection configuration. The connection password then becomes the\n        passphrase for the private key. If your private key file is not encrypted (not recommended), then\n        leave the password empty.\n        \"\"\"\n        private_key_file = conn.extra_dejson.get('private_key_file', None)\n        if private_key_file:\n            with open(private_key_file, \"rb\") as key:\n                passphrase = None\n                if conn.password:\n                    passphrase = conn.password.strip().encode()\n\n                p_key = serialization.load_pem_private_key(\n                    key.read(),\n                    password=passphrase,\n                    backend=default_backend()\n                )\n\n            pkb = p_key.private_bytes(encoding=serialization.Encoding.DER,\n                                      format=serialization.PrivateFormat.PKCS8,\n                                      encryption_algorithm=serialization.NoEncryption())\n\n            conn_config['private_key'] = pkb\n            conn_config.pop('password', None)\n\n        return conn_config"
+  },
+  {
+    "id": "8452fe8a17f0ab46",
+    "query": "Uploads the file to Google cloud storage",
+    "func_name": "FileToGoogleCloudStorageOperator.execute",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/operators/file_to_gcs.py",
+    "api": "hook.upload",
+    "apis": [
+      "GoogleCloudStorageHook",
+      "hook.upload"
+    ],
+    "code": "def execute(self, context):\n        hook = GoogleCloudStorageHook(\n            google_cloud_storage_conn_id=self.google_cloud_storage_conn_id,\n            delegate_to=self.delegate_to)\n\n        hook.upload(\n            bucket_name=self.bucket,\n            object_name=self.dst,\n            mime_type=self.mime_type,\n            filename=self.src,\n            gzip=self.gzip,\n        )"
+  },
+  {
+    "id": "30e90bfd71463823",
+    "query": "Gets the max partition for a table.",
+    "func_name": "max_partition",
+    "repository": "apache/airflow",
+    "path": "airflow/macros/hive.py",
+    "api": "hh.max_partition",
+    "apis": [
+      "HiveMetastoreHook",
+      "hh.max_partition",
+      "table.split"
+    ],
+    "code": "def max_partition(\n        table, schema=\"default\", field=None, filter_map=None,\n        metastore_conn_id='metastore_default'):\n    from airflow.hooks.hive_hooks import HiveMetastoreHook\n    if '.' in table:\n        schema, table = table.split('.')\n    hh = HiveMetastoreHook(metastore_conn_id=metastore_conn_id)\n    return hh.max_partition(\n        schema=schema, table_name=table, field=field, filter_map=filter_map)"
+  },
+  {
+    "id": "7609445dea5835ab",
+    "query": "This function finds the date in a list closest to the target date.",
+    "func_name": "_closest_date",
+    "repository": "apache/airflow",
+    "path": "airflow/macros/hive.py",
+    "api": "min.date",
+    "apis": [
+      "min.date",
+      "min"
+    ],
+    "code": "def _closest_date(target_dt, date_list, before_target=None):\n    fb = lambda d: target_dt - d if d <= target_dt else datetime.timedelta.max\n    fa = lambda d: d - target_dt if d >= target_dt else datetime.timedelta.max\n    fnone = lambda d: target_dt - d if d < target_dt else d - target_dt\n    if before_target is None:\n        return min(date_list, key=fnone).date()\n    if before_target:\n        return min(date_list, key=fb).date()\n    else:\n        return min(date_list, key=fa).date()"
+  },
+  {
+    "id": "ac31471289b4e9b1",
+    "query": "Returns a mysql connection object",
+    "func_name": "MySqlHook.get_conn",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/mysql_hook.py",
+    "api": "conn.extra_dejson.get",
+    "apis": [
+      "conn.extra_dejson.get",
+      "MySQLdb.connect",
+      "isinstance",
+      "lower",
+      "json.loads"
+    ],
+    "code": "def get_conn(self):\n        conn = self.get_connection(self.mysql_conn_id)\n        conn_config = {\n            \"user\": conn.login,\n            \"passwd\": conn.password or '',\n            \"host\": conn.host or 'localhost',\n            \"db\": self.schema or conn.schema or ''\n        }\n\n        if not conn.port:\n            conn_config[\"port\"] = 3306\n        else:\n            conn_config[\"port\"] = int(conn.port)\n\n        if conn.extra_dejson.get('charset', False):\n            conn_config[\"charset\"] = conn.extra_dejson[\"charset\"]\n            if (conn_config[\"charset\"]).lower() == 'utf8' or\\\n                    (conn_config[\"charset\"]).lower() == 'utf-8':\n                conn_config[\"use_unicode\"] = True\n        if conn.extra_dejson.get('cursor', False):\n            if (conn.extra_dejson[\"cursor\"]).lower() == 'sscursor':\n                conn_config[\"cursorclass\"] = MySQLdb.cursors.SSCursor\n            elif (conn.extra_dejson[\"cursor\"]).lower() == 'dictcursor':\n                conn_config[\"cursorclass\"] = MySQLdb.cursors.DictCursor\n            elif (conn.extra_dejson[\"cursor\"]).lower() == 'ssdictcursor':\n                conn_config[\"cursorclass\"] = MySQLdb.cursors.SSDictCursor\n        local_infile = conn.extra_dejson.get('local_infile', False)\n        if conn.extra_dejson.get('ssl', False):\n            # SSL parameter for MySQL has to be a dictionary and in case\n            # of extra/dejson we can get string if extra is passed via\n            # URL parameters\n            dejson_ssl = conn.extra_dejson['ssl']\n            if isinstance(dejson_ssl, six.string_types):\n                dejson_ssl = json.loads(dejson_ssl)\n            conn_config['ssl'] = dejson_ssl\n        if conn.extra_dejson.get('unix_socket'):\n            conn_config['unix_socket'] = conn.extra_dejson['unix_socket']\n        if local_infile:\n            conn_config[\"local_infile\"] = 1\n        conn = MySQLdb.connect(**conn_config)\n        return conn"
+  },
+  {
+    "id": "87d1e653e3c1840a",
+    "query": "Checks whether new objects have been uploaded and the inactivity_period",
+    "func_name": "GoogleCloudStorageUploadSessionCompleteSensor.is_bucket_updated",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/sensors/gcs_sensor.py",
+    "api": "os.path.join",
+    "apis": [
+      "get_time",
+      "format",
+      "os.path.join",
+      "RuntimeError",
+      "total_seconds"
+    ],
+    "code": "def is_bucket_updated(self, current_num_objects):\n\n        if current_num_objects > self.previous_num_objects:\n            # When new objects arrived, reset the inactivity_seconds\n            # previous_num_objects for the next poke.\n            self.log.info(\n                '''\n                New objects found at {} resetting last_activity_time.\n                '''.format(os.path.join(self.bucket, self.prefix)))\n            self.last_activity_time = get_time()\n            self.inactivity_seconds = 0\n            self.previous_num_objects = current_num_objects\n        elif current_num_objects < self.previous_num_objects:\n            # During the last poke interval objects were deleted.\n            if self.allow_delete:\n                self.previous_num_objects = current_num_objects\n                self.last_activity_time = get_time()\n                self.log.warning(\n                    '''\n                    Objects were deleted during the last\n                    poke interval. Updating the file counter and\n                    resetting last_activity_time.\n                    '''\n                )\n            else:\n                raise RuntimeError(\n                    '''\n                    Illegal behavior: objects were deleted in {} between pokes.\n                    '''.format(os.path.join(self.bucket, self.prefix))\n                )\n        else:\n            if self.last_activity_time:\n                self.inactivity_seconds = (\n                    get_time() - self.last_activity_time).total_seconds()\n            else:\n                # Handles the first poke where last inactivity time is None.\n                self.last_activity_time = get_time()\n                self.inactivity_seconds = 0\n\n            if self.inactivity_seconds >= self.inactivity_period:\n                if current_num_objects >= self.min_objects:\n                    self.log.info(\n                        '''\n                        SUCCESS:\n                        Sensor found {} objects at {}.\n                        Waited at least {} seconds, with no new objects dropped.\n                        '''.format(\n                            current_num_objects,\n                            os.path.join(self.bucket, self.prefix),\n                            self.inactivity_period))\n                    return True\n\n                warn_msg = \\\n                    '''\n                    FAILURE:\n                    Inactivity Period passed,\n                    not enough objects found in {}\n                    '''.format(\n                        os.path.join(self.bucket, self.prefix))\n                self.log.warning(warn_msg)\n                return False\n            return False"
+  },
+  {
+    "id": "0f6c529d88688eb0",
+    "query": "Helps debug deadlocks by printing stacktraces when this gets a SIGQUIT",
+    "func_name": "sigquit_handler",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "sys._current_frames.items",
+    "apis": [
+      "sys._current_frames.items",
+      "format",
+      "code.append",
+      "traceback.extract_stack",
+      "join",
+      "os.getpid",
+      "sys._current_frames",
+      "threading.enumerate",
+      "id_to_name.get",
+      "line.strip"
+    ],
+    "code": "def sigquit_handler(sig, frame):\n    print(\"Dumping stack traces for all threads in PID {}\".format(os.getpid()))\n    id_to_name = dict([(th.ident, th.name) for th in threading.enumerate()])\n    code = []\n    for thread_id, stack in sys._current_frames().items():\n        code.append(\"\\n# Thread: {}({})\"\n                    .format(id_to_name.get(thread_id, \"\"), thread_id))\n        for filename, line_number, name, line in traceback.extract_stack(stack):\n            code.append('File: \"{}\", line {}, in {}'\n                        .format(filename, line_number, name))\n            if line:\n                code.append(\"  {}\".format(line.strip()))\n    print(\"\\n\".join(code))"
+  },
+  {
+    "id": "0efb4abd10bad78a",
+    "query": "Creates a dag run for the specified dag",
+    "func_name": "trigger_dag",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "log.info",
+    "apis": [
+      "log.info",
+      "LoggingMixin",
+      "api_client.trigger_dag",
+      "log.error",
+      "AirflowException"
+    ],
+    "code": "def trigger_dag(args):\n    log = LoggingMixin().log\n    try:\n        message = api_client.trigger_dag(dag_id=args.dag_id,\n                                         run_id=args.run_id,\n                                         conf=args.conf,\n                                         execution_date=args.exec_date)\n    except IOError as err:\n        log.error(err)\n        raise AirflowException(err)\n    log.info(message)"
+  },
+  {
+    "id": "017f076cd64a0578",
+    "query": "Deletes all DB records related to the specified dag",
+    "func_name": "delete_dag",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "log.info",
+    "apis": [
+      "LoggingMixin",
+      "log.info",
+      "input.upper",
+      "api_client.delete_dag",
+      "log.error",
+      "AirflowException",
+      "input"
+    ],
+    "code": "def delete_dag(args):\n    log = LoggingMixin().log\n    if args.yes or input(\n            \"This will drop all existing records related to the specified DAG. \"\n            \"Proceed? (y/n)\").upper() == \"Y\":\n        try:\n            message = api_client.delete_dag(dag_id=args.dag_id)\n        except IOError as err:\n            log.error(err)\n            raise AirflowException(err)\n        log.info(message)\n    else:\n        print(\"Bail.\")"
+  },
+  {
+    "id": "07d19867abbbd5d0",
+    "query": "Returns the unmet dependencies for a task instance from the perspective of the",
+    "func_name": "task_failed_deps",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "dag.get_task",
+    "apis": [
+      "get_dag",
+      "dag.get_task",
+      "TaskInstance",
+      "DepContext",
+      "ti.get_failed_dep_statuses",
+      "format"
+    ],
+    "code": "def task_failed_deps(args):\n    dag = get_dag(args)\n    task = dag.get_task(task_id=args.task_id)\n    ti = TaskInstance(task, args.execution_date)\n\n    dep_context = DepContext(deps=SCHEDULER_DEPS)\n    failed_deps = list(ti.get_failed_dep_statuses(dep_context=dep_context))\n    # TODO, Do we want to print or log this\n    if failed_deps:\n        print(\"Task instance dependencies not met:\")\n        for dep in failed_deps:\n            print(\"{}: {}\".format(dep.dep_name, dep.reason))\n    else:\n        print(\"Task instance dependencies are all met.\")"
+  },
+  {
+    "id": "a603c137d5ce3534",
+    "query": "Returns the state of a TaskInstance at the command line.",
+    "func_name": "task_state",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "dag.get_task",
+    "apis": [
+      "get_dag",
+      "dag.get_task",
+      "TaskInstance",
+      "ti.current_state"
+    ],
+    "code": "def task_state(args):\n    dag = get_dag(args)\n    task = dag.get_task(task_id=args.task_id)\n    ti = TaskInstance(task, args.execution_date)\n    print(ti.current_state())"
+  },
+  {
+    "id": "072b0ea81bcf05a7",
+    "query": "Returns the state of a DagRun at the command line.",
+    "func_name": "dag_state",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "DagRun.find",
+    "apis": [
+      "get_dag",
+      "DagRun.find"
+    ],
+    "code": "def dag_state(args):\n    dag = get_dag(args)\n    dr = DagRun.find(dag.dag_id, execution_date=args.execution_date)\n    print(dr[0].state if len(dr) > 0 else None)"
+  },
+  {
+    "id": "571eaa6ebe458c35",
+    "query": "Returns the next execution datetime of a DAG at the command line.",
+    "func_name": "next_execution",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "dag.following_schedule",
+    "apis": [
+      "get_dag",
+      "dag.following_schedule"
+    ],
+    "code": "def next_execution(args):\n    dag = get_dag(args)\n\n    if dag.is_paused:\n        print(\"[INFO] Please be reminded this DAG is PAUSED now.\")\n\n    if dag.latest_execution_date:\n        next_execution_dttm = dag.following_schedule(dag.latest_execution_date)\n\n        if next_execution_dttm is None:\n            print(\"[WARN] No following schedule can be found. \" +\n                  \"This DAG may have schedule interval '@once' or `None`.\")\n\n        print(next_execution_dttm)\n    else:\n        print(\"[WARN] Only applicable when there is execution record found for the DAG.\")\n        print(None)"
+  },
+  {
+    "id": "e1d9ceac620d5a20",
+    "query": "Runs forever, monitoring the child processes of @gunicorn_master_proc and",
+    "func_name": "restart_workers",
+    "repository": "apache/airflow",
+    "path": "airflow/bin/cli.py",
+    "api": "time.time",
+    "apis": [
+      "time.time",
+      "conf.getint",
+      "log.debug",
+      "sys.stdout.flush",
+      "sys.stderr.flush",
+      "range",
+      "wait_until_true",
+      "fn",
+      "time.sleep",
+      "gunicorn_master_proc.send_signal",
+      "get_num_workers_running",
+      "get_num_ready_workers_running"
+    ],
+    "code": "def restart_workers(gunicorn_master_proc, num_workers_expected, master_timeout):\n\n    def wait_until_true(fn, timeout=0):\n        \"\"\"\n        Sleeps until fn is true\n        \"\"\"\n        t = time.time()\n        while not fn():\n            if 0 < timeout <= time.time() - t:\n                raise AirflowWebServerTimeout(\n                    \"No response from gunicorn master within {0} seconds\"\n                    .format(timeout))\n            time.sleep(0.1)\n\n    def start_refresh(gunicorn_master_proc):\n        batch_size = conf.getint('webserver', 'worker_refresh_batch_size')\n        log.debug('%s doing a refresh of %s workers', state, batch_size)\n        sys.stdout.flush()\n        sys.stderr.flush()\n\n        excess = 0\n        for _ in range(batch_size):\n            gunicorn_master_proc.send_signal(signal.SIGTTIN)\n            excess += 1\n            wait_until_true(lambda: num_workers_expected + excess ==\n                            get_num_workers_running(gunicorn_master_proc),\n                            master_timeout)\n\n    try:\n        wait_until_true(lambda: num_workers_expected ==\n                        get_num_workers_running(gunicorn_master_proc),\n                        master_timeout)\n        while True:\n            num_workers_running = get_num_workers_running(gunicorn_master_proc)\n            num_ready_workers_running = \\\n                get_num_ready_workers_running(gunicorn_master_proc)\n\n            state = '[{0} / {1}]'.format(num_ready_workers_running, num_workers_running)\n\n            # Whenever some workers are not ready, wait until all workers are ready\n            if num_ready_workers_running < num_workers_running:\n                log.debug('%s some workers are starting up, waiting...', state)\n                sys.stdout.flush()\n                time.sleep(1)\n\n            # Kill a worker gracefully by asking gunicorn to reduce number of workers\n            elif num_workers_running > num_workers_expected:\n                excess = num_workers_running - num_workers_expected\n                log.debug('%s killing %s workers', state, excess)\n\n                for _ in range(excess):\n                    gunicorn_master_proc.send_signal(signal.SIGTTOU)\n                    excess -= 1\n                    wait_until_true(lambda: num_workers_expected + excess ==\n                                    get_num_workers_running(gunicorn_master_proc),\n                                    master_timeout)\n\n            # Start a new worker by asking gunicorn to increase number of workers\n            elif num_workers_running == num_workers_expected:\n                refresh_interval = conf.getint('webserver', 'worker_refresh_interval')\n                log.debug(\n                    '%s sleeping for %ss starting doing a refresh...',\n                    state, refresh_interval\n                )\n                time.sleep(refresh_interval)\n                start_refresh(gunicorn_master_proc)\n\n            else:\n                # num_ready_workers_running == num_workers_running < num_workers_expected\n                log.error((\n                    \"%s some workers seem to have died and gunicorn\"\n                    \"did not restart them as expected\"\n                ), state)\n                time.sleep(10)\n                if len(\n                    psutil.Process(gunicorn_master_proc.pid).children()\n                ) < num_workers_expected:\n                    start_refresh(gunicorn_master_proc)\n    except (AirflowWebServerTimeout, OSError) as err:\n        log.error(err)\n        log.error(\"Shutting down webserver\")\n        try:\n            gunicorn_master_proc.terminate()\n            gunicorn_master_proc.wait()\n        finally:\n            sys.exit(1)"
+  },
+  {
+    "id": "1dd760a179235923",
+    "query": "Execute the bash command in a temporary directory",
+    "func_name": "BashOperator.execute",
+    "repository": "apache/airflow",
+    "path": "airflow/operators/bash_operator.py",
+    "api": "os.environ.copy",
+    "apis": [
+      "context_to_airflow_vars",
+      "gettempdir",
+      "os.environ.copy",
+      "join",
+      "TemporaryDirectory",
+      "NamedTemporaryFile",
+      "tmp_file.write",
+      "tmp_file.flush",
+      "os.path.abspath",
+      "Popen",
+      "iter",
+      "sub_process.wait"
+    ],
+    "code": "def execute(self, context):\n        self.log.info('Tmp dir root location: \\n %s', gettempdir())\n\n        # Prepare env for child process.\n        if self.env is None:\n            self.env = os.environ.copy()\n\n        airflow_context_vars = context_to_airflow_vars(context, in_env_var_format=True)\n        self.log.info('Exporting the following env vars:\\n%s',\n                      '\\n'.join([\"{}={}\".format(k, v)\n                                 for k, v in\n                                 airflow_context_vars.items()]))\n        self.env.update(airflow_context_vars)\n\n        self.lineage_data = self.bash_command\n\n        with TemporaryDirectory(prefix='airflowtmp') as tmp_dir:\n            with NamedTemporaryFile(dir=tmp_dir, prefix=self.task_id) as tmp_file:\n                tmp_file.write(bytes(self.bash_command, 'utf_8'))\n                tmp_file.flush()\n                script_location = os.path.abspath(tmp_file.name)\n                self.log.info('Temporary script location: %s', script_location)\n\n                def pre_exec():\n                    # Restore default signal disposition and invoke setsid\n                    for sig in ('SIGPIPE', 'SIGXFZ', 'SIGXFSZ'):\n                        if hasattr(signal, sig):\n                            signal.signal(getattr(signal, sig), signal.SIG_DFL)\n                    os.setsid()\n\n                self.log.info('Running command: %s', self.bash_command)\n                sub_process = Popen(\n                    ['bash', tmp_file.name],\n                    stdout=PIPE,\n                    stderr=STDOUT,\n                    cwd=tmp_dir,\n                    env=self.env,\n                    preexec_fn=pre_exec)\n\n                self.sub_process = sub_process\n\n                self.log.info('Output:')\n                line = ''\n                for raw_line in iter(sub_process.stdout.readline, b''):\n                    line = raw_line.decode(self.output_encoding).rstrip()\n                    self.log.info(line)\n\n                sub_process.wait()\n\n                self.log.info('Command exited with return code %s', sub_process.returncode)\n\n                if sub_process.returncode:\n                    raise AirflowException('Bash command failed')\n\n        return line"
+  },
+  {
+    "id": "8a40fdd9458d20d4",
+    "query": "Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump",
+    "func_name": "CloudSqlHook.export_instance",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "AirflowException",
+    "apis": [
+      "AirflowException",
+      "format"
+    ],
+    "code": "def export_instance(self, instance, body, project_id=None):\n        try:\n            response = self.get_conn().instances().export(\n                project=project_id,\n                instance=instance,\n                body=body\n            ).execute(num_retries=self.num_retries)\n            operation_name = response[\"name\"]\n            self._wait_for_operation_to_complete(project_id=project_id,\n                                                 operation_name=operation_name)\n        except HttpError as ex:\n            raise AirflowException(\n                'Exporting instance {} failed: {}'.format(instance, ex.content)\n            )"
+  },
+  {
+    "id": "5f47721d2ade64fe",
+    "query": "Waits for the named operation to complete - checks status of the",
+    "func_name": "CloudSqlHook._wait_for_operation_to_complete",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "service.operations.get.execute",
+    "apis": [
+      "service.operations.get.execute",
+      "time.sleep",
+      "operation_response.get",
+      "service.operations.get",
+      "AirflowException",
+      "service.operations",
+      "error.get"
+    ],
+    "code": "def _wait_for_operation_to_complete(self, project_id, operation_name):\n        service = self.get_conn()\n        while True:\n            operation_response = service.operations().get(\n                project=project_id,\n                operation=operation_name,\n            ).execute(num_retries=self.num_retries)\n            if operation_response.get(\"status\") == CloudSqlOperationStatus.DONE:\n                error = operation_response.get(\"error\")\n                if error:\n                    # Extracting the errors list as string and trimming square braces\n                    error_msg = str(error.get(\"errors\"))[1:-1]\n                    raise AirflowException(error_msg)\n                # No meaningful info to return from the response in case of success\n                return\n            time.sleep(TIME_TO_SLEEP_IN_SECONDS)"
+  },
+  {
+    "id": "ddf99446a8f573b3",
+    "query": "Returns version of the Cloud SQL Proxy.",
+    "func_name": "CloudSqlProxyRunner.get_proxy_version",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "command_to_run.extend",
+    "apis": [
+      "command_to_run.extend",
+      "subprocess.check_output.decode",
+      "re.compile",
+      "pattern.match",
+      "m.group",
+      "subprocess.check_output"
+    ],
+    "code": "def get_proxy_version(self):\n        self._download_sql_proxy_if_needed()\n        command_to_run = [self.sql_proxy_path]\n        command_to_run.extend(['--version'])\n        command_to_run.extend(self._get_credential_parameters())\n        result = subprocess.check_output(command_to_run).decode('utf-8')\n        pattern = re.compile(\"^.*[V|v]ersion ([^;]*);.*$\")\n        m = pattern.match(result)\n        if m:\n            return m.group(1)\n        else:\n            return None"
+  },
+  {
+    "id": "b6c2d4d9751c900f",
+    "query": "Create connection in the Connection table, according to whether it uses",
+    "func_name": "CloudSqlDatabaseHook.create_connection",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "connection.parse_from_uri",
+    "apis": [
+      "Connection",
+      "connection.parse_from_uri",
+      "session.add",
+      "session.commit"
+    ],
+    "code": "def create_connection(self, session=None):\n        connection = Connection(conn_id=self.db_conn_id)\n        uri = self._generate_connection_uri()\n        self.log.info(\"Creating connection %s\", self.db_conn_id)\n        connection.parse_from_uri(uri)\n        session.add(connection)\n        session.commit()"
+  },
+  {
+    "id": "a10a4a2e550a3783",
+    "query": "Retrieves the dynamically created connection from the Connection table.",
+    "func_name": "CloudSqlDatabaseHook.retrieve_connection",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "session.query.filter",
+    "apis": [
+      "session.query.filter",
+      "connections.count",
+      "session.query"
+    ],
+    "code": "def retrieve_connection(self, session=None):\n        self.log.info(\"Retrieving connection %s\", self.db_conn_id)\n        connections = session.query(Connection).filter(\n            Connection.conn_id == self.db_conn_id)\n        if connections.count():\n            return connections[0]\n        return None"
+  },
+  {
+    "id": "0a1c4ba10a0e7450",
+    "query": "Delete the dynamically created connection from the Connection table.",
+    "func_name": "CloudSqlDatabaseHook.delete_connection",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "session.query.filter",
+    "apis": [
+      "session.query.filter",
+      "connections.count",
+      "session.delete",
+      "session.commit",
+      "session.query"
+    ],
+    "code": "def delete_connection(self, session=None):\n        self.log.info(\"Deleting connection %s\", self.db_conn_id)\n        connections = session.query(Connection).filter(\n            Connection.conn_id == self.db_conn_id)\n        if connections.count():\n            connection = connections[0]\n            session.delete(connection)\n            session.commit()\n        else:\n            self.log.info(\"Connection was already deleted!\")"
+  },
+  {
+    "id": "d1f0c1203ff9f8f3",
+    "query": "Retrieve Cloud SQL Proxy runner. It is used to manage the proxy",
+    "func_name": "CloudSqlDatabaseHook.get_sqlproxy_runner",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "CloudSqlProxyRunner",
+    "apis": [
+      "CloudSqlProxyRunner",
+      "AirflowException"
+    ],
+    "code": "def get_sqlproxy_runner(self):\n        if not self.use_proxy:\n            raise AirflowException(\"Proxy runner can only be retrieved in case of use_proxy = True\")\n        return CloudSqlProxyRunner(\n            path_prefix=self.sql_proxy_unique_path,\n            instance_specification=self._get_sqlproxy_instance_specification(),\n            project_id=self.project_id,\n            sql_proxy_version=self.sql_proxy_version,\n            sql_proxy_binary_path=self.sql_proxy_binary_path\n        )"
+  },
+  {
+    "id": "cf11049d190e583b",
+    "query": "Retrieve database hook. This is the actual Postgres or MySQL database hook",
+    "func_name": "CloudSqlDatabaseHook.get_database_hook",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_sql_hook.py",
+    "api": "PostgresHook",
+    "apis": [
+      "PostgresHook",
+      "MySqlHook"
+    ],
+    "code": "def get_database_hook(self):\n        if self.database_type == 'postgres':\n            self.db_hook = PostgresHook(postgres_conn_id=self.db_conn_id,\n                                        schema=self.database)\n        else:\n            self.db_hook = MySqlHook(mysql_conn_id=self.db_conn_id,\n                                     schema=self.database)\n        return self.db_hook"
+  },
+  {
+    "id": "321878015b8568f0",
+    "query": "Replaces invalid MLEngine job_id characters with '_'.",
+    "func_name": "_normalize_mlengine_job_id",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/operators/mlengine_operator.py",
+    "api": "re.search",
+    "apis": [
+      "re.search",
+      "re.finditer",
+      "re.sub",
+      "format",
+      "m.end",
+      "match.start",
+      "m.start"
+    ],
+    "code": "def _normalize_mlengine_job_id(job_id):\n\n    # Add a prefix when a job_id starts with a digit or a template\n    match = re.search(r'\\d|\\{{2}', job_id)\n    if match and match.start() == 0:\n        job = 'z_{}'.format(job_id)\n    else:\n        job = job_id\n\n    # Clean up 'bad' characters except templates\n    tracker = 0\n    cleansed_job_id = ''\n    for m in re.finditer(r'\\{{2}.+?\\}{2}', job):\n        cleansed_job_id += re.sub(r'[^0-9a-zA-Z]+', '_',\n                                  job[tracker:m.start()])\n        cleansed_job_id += job[m.start():m.end()]\n        tracker = m.end()\n\n    # Clean up last substring or the full string if no templates\n    cleansed_job_id += re.sub(r'[^0-9a-zA-Z]+', '_', job[tracker:])\n\n    return cleansed_job_id"
+  },
+  {
+    "id": "c028fb3a7508ecb1",
+    "query": "Remove any existing DAG runs for the perf test DAGs.",
+    "func_name": "clear_dag_runs",
+    "repository": "apache/airflow",
+    "path": "scripts/perf/scheduler_ops_metrics.py",
+    "api": "settings.Session",
+    "apis": [
+      "settings.Session",
+      "session.query.filter.all",
+      "logging.info",
+      "session.delete",
+      "session.query.filter",
+      "format",
+      "DagRun.dag_id.in_",
+      "session.query"
+    ],
+    "code": "def clear_dag_runs():\n    session = settings.Session()\n    drs = session.query(DagRun).filter(\n        DagRun.dag_id.in_(DAG_IDS),\n    ).all()\n    for dr in drs:\n        logging.info('Deleting DagRun :: {}'.format(dr))\n        session.delete(dr)"
+  },
+  {
+    "id": "6b9dff8af999d15a",
+    "query": "Remove any existing task instances for the perf test DAGs.",
+    "func_name": "clear_dag_task_instances",
+    "repository": "apache/airflow",
+    "path": "scripts/perf/scheduler_ops_metrics.py",
+    "api": "settings.Session",
+    "apis": [
+      "settings.Session",
+      "session.query.filter.all",
+      "session.commit",
+      "logging.info",
+      "session.delete",
+      "session.query.filter",
+      "format",
+      "TI.dag_id.in_",
+      "session.query"
+    ],
+    "code": "def clear_dag_task_instances():\n    session = settings.Session()\n    TI = TaskInstance\n    tis = (\n        session\n        .query(TI)\n        .filter(TI.dag_id.in_(DAG_IDS))\n        .all()\n    )\n    for ti in tis:\n        logging.info('Deleting TaskInstance :: {}'.format(ti))\n        session.delete(ti)\n    session.commit()"
+  },
+  {
+    "id": "c696eff393965a93",
+    "query": "Toggle the pause state of the DAGs in the test.",
+    "func_name": "set_dags_paused_state",
+    "repository": "apache/airflow",
+    "path": "scripts/perf/scheduler_ops_metrics.py",
+    "api": "settings.Session",
+    "apis": [
+      "settings.Session",
+      "session.query.filter",
+      "session.commit",
+      "DagModel.dag_id.in_",
+      "logging.info",
+      "session.query",
+      "format"
+    ],
+    "code": "def set_dags_paused_state(is_paused):\n    session = settings.Session()\n    dms = session.query(DagModel).filter(\n        DagModel.dag_id.in_(DAG_IDS))\n    for dm in dms:\n        logging.info('Setting DAG :: {} is_paused={}'.format(dm, is_paused))\n        dm.is_paused = is_paused\n    session.commit()"
+  },
+  {
+    "id": "006c43c4eefb8f9a",
+    "query": "Print operational metrics for the scheduler test.",
+    "func_name": "SchedulerMetricsJob.print_stats",
+    "repository": "apache/airflow",
+    "path": "scripts/perf/scheduler_ops_metrics.py",
+    "api": "settings.Session",
+    "apis": [
+      "settings.Session",
+      "session.query.filter.all",
+      "pd.DataFrame",
+      "session.commit",
+      "session.query.filter",
+      "total_seconds",
+      "format",
+      "TI.dag_id.in_",
+      "session.query",
+      "filter"
+    ],
+    "code": "def print_stats(self):\n        session = settings.Session()\n        TI = TaskInstance\n        tis = (\n            session\n            .query(TI)\n            .filter(TI.dag_id.in_(DAG_IDS))\n            .all()\n        )\n        successful_tis = [x for x in tis if x.state == State.SUCCESS]\n        ti_perf = [(ti.dag_id, ti.task_id, ti.execution_date,\n                    (ti.queued_dttm - self.start_date).total_seconds(),\n                    (ti.start_date - self.start_date).total_seconds(),\n                    (ti.end_date - self.start_date).total_seconds(),\n                    ti.duration) for ti in successful_tis]\n        ti_perf_df = pd.DataFrame(ti_perf, columns=['dag_id', 'task_id',\n                                                    'execution_date',\n                                                    'queue_delay',\n                                                    'start_delay', 'land_time',\n                                                    'duration'])\n\n        print('Performance Results')\n        print('###################')\n        for dag_id in DAG_IDS:\n            print('DAG {}'.format(dag_id))\n            print(ti_perf_df[ti_perf_df['dag_id'] == dag_id])\n        print('###################')\n        if len(tis) > len(successful_tis):\n            print(\"WARNING!! The following task instances haven't completed\")\n            print(pd.DataFrame([(ti.dag_id, ti.task_id, ti.execution_date, ti.state)\n                  for ti in filter(lambda x: x.state != State.SUCCESS, tis)],\n                  columns=['dag_id', 'task_id', 'execution_date', 'state']))\n\n        session.commit()"
+  },
+  {
+    "id": "cb5738829c5370cc",
+    "query": "Override the scheduler heartbeat to determine when the test is complete",
+    "func_name": "SchedulerMetricsJob.heartbeat",
+    "repository": "apache/airflow",
+    "path": "scripts/perf/scheduler_ops_metrics.py",
+    "api": "super.heartbeat",
+    "apis": [
+      "super.heartbeat",
+      "settings.Session",
+      "session.query.filter.filter.all",
+      "session.commit",
+      "DagBag",
+      "sum",
+      "set_dags_paused_state",
+      "sys.exit",
+      "session.query.filter.filter",
+      "total_seconds",
+      "TI.state.in_",
+      "session.query.filter"
+    ],
+    "code": "def heartbeat(self):\n        super(SchedulerMetricsJob, self).heartbeat()\n        session = settings.Session()\n        # Get all the relevant task instances\n        TI = TaskInstance\n        successful_tis = (\n            session\n            .query(TI)\n            .filter(TI.dag_id.in_(DAG_IDS))\n            .filter(TI.state.in_([State.SUCCESS]))\n            .all()\n        )\n        session.commit()\n\n        dagbag = DagBag(SUBDIR)\n        dags = [dagbag.dags[dag_id] for dag_id in DAG_IDS]\n        # the tasks in perf_dag_1 and per_dag_2 have a daily schedule interval.\n        num_task_instances = sum([(timezone.utcnow() - task.start_date).days\n                                 for dag in dags for task in dag.tasks])\n\n        if (len(successful_tis) == num_task_instances or\n                (timezone.utcnow() - self.start_date).total_seconds() >\n                MAX_RUNTIME_SECS):\n            if len(successful_tis) == num_task_instances:\n                self.log.info(\"All tasks processed! Printing stats.\")\n            else:\n                self.log.info(\"Test timeout reached. Printing available stats.\")\n            self.print_stats()\n            set_dags_paused_state(True)\n            sys.exit()"
+  },
+  {
+    "id": "35f504ad349a68d4",
+    "query": "Return the task object identified by the given dag_id and task_id.",
+    "func_name": "get_dag_run_state",
+    "repository": "apache/airflow",
+    "path": "airflow/api/common/experimental/get_dag_run_state.py",
+    "api": "dagbag.get_dag",
+    "apis": [
+      "DagBag",
+      "dagbag.get_dag",
+      "dag.get_dagrun",
+      "format",
+      "DagNotFound",
+      "DagRunNotFound",
+      "dagrun.get_state"
+    ],
+    "code": "def get_dag_run_state(dag_id, execution_date):\n\n    dagbag = DagBag()\n\n    # Check DAG exists.\n    if dag_id not in dagbag.dags:\n        error_message = \"Dag id {} not found\".format(dag_id)\n        raise DagNotFound(error_message)\n\n    # Get DAG object and check Task Exists\n    dag = dagbag.get_dag(dag_id)\n\n    # Get DagRun object and check that it exists\n    dagrun = dag.get_dagrun(execution_date=execution_date)\n    if not dagrun:\n        error_message = ('Dag Run for date {} not found in dag {}'\n                         .format(execution_date, dag_id))\n        raise DagRunNotFound(error_message)\n\n    return {'state': dagrun.get_state()}"
+  },
+  {
+    "id": "440997d5ff608d8f",
+    "query": "Creates Operators needed for model evaluation and returns.",
+    "func_name": "create_evaluate_ops",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/utils/mlengine_operator_utils.py",
+    "api": "base64.b64encode",
+    "apis": [
+      "MLEngineBatchPredictionOperator",
+      "base64.b64encode",
+      "DataFlowPythonOperator",
+      "evaluate_summary.set_upstream",
+      "PythonOperator",
+      "evaluate_validation.set_upstream",
+      "re.match",
+      "AirflowException",
+      "callable",
+      "dill.dumps",
+      "urlsplit",
+      "os.path.join"
+    ],
+    "code": "def create_evaluate_ops(task_prefix,\n                        data_format,\n                        input_paths,\n                        prediction_path,\n                        metric_fn_and_keys,\n                        validate_fn,\n                        batch_prediction_job_id=None,\n                        project_id=None,\n                        region=None,\n                        dataflow_options=None,\n                        model_uri=None,\n                        model_name=None,\n                        version_name=None,\n                        dag=None):\n\n    # Verify that task_prefix doesn't have any special characters except hyphen\n    # '-', which is the only allowed non-alphanumeric character by Dataflow.\n    if not re.match(r\"^[a-zA-Z][-A-Za-z0-9]*$\", task_prefix):\n        raise AirflowException(\n            \"Malformed task_id for DataFlowPythonOperator (only alphanumeric \"\n            \"and hyphens are allowed but got: \" + task_prefix)\n\n    metric_fn, metric_keys = metric_fn_and_keys\n    if not callable(metric_fn):\n        raise AirflowException(\"`metric_fn` param must be callable.\")\n    if not callable(validate_fn):\n        raise AirflowException(\"`validate_fn` param must be callable.\")\n\n    if dag is not None and dag.default_args is not None:\n        default_args = dag.default_args\n        project_id = project_id or default_args.get('project_id')\n        region = region or default_args.get('region')\n        model_name = model_name or default_args.get('model_name')\n        version_name = version_name or default_args.get('version_name')\n        dataflow_options = dataflow_options or \\\n            default_args.get('dataflow_default_options')\n\n    evaluate_prediction = MLEngineBatchPredictionOperator(\n        task_id=(task_prefix + \"-prediction\"),\n        project_id=project_id,\n        job_id=batch_prediction_job_id,\n        region=region,\n        data_format=data_format,\n        input_paths=input_paths,\n        output_path=prediction_path,\n        uri=model_uri,\n        model_name=model_name,\n        version_name=version_name,\n        dag=dag)\n\n    metric_fn_encoded = base64.b64encode(dill.dumps(metric_fn, recurse=True))\n    evaluate_summary = DataFlowPythonOperator(\n        task_id=(task_prefix + \"-summary\"),\n        py_options=[\"-m\"],\n        py_file=\"airflow.contrib.utils.mlengine_prediction_summary\",\n        dataflow_default_options=dataflow_options,\n        options={\n            \"prediction_path\": prediction_path,\n            \"metric_fn_encoded\": metric_fn_encoded,\n            \"metric_keys\": ','.join(metric_keys)\n        },\n        dag=dag)\n    evaluate_summary.set_upstream(evaluate_prediction)\n\n    def apply_validate_fn(*args, **kwargs):\n        prediction_path = kwargs[\"templates_dict\"][\"prediction_path\"]\n        scheme, bucket, obj, _, _ = urlsplit(prediction_path)\n        if scheme != \"gs\" or not bucket or not obj:\n            raise ValueError(\"Wrong format prediction_path: %s\",\n                             prediction_path)\n        summary = os.path.join(obj.strip(\"/\"),\n                               \"prediction.summary.json\")\n        gcs_hook = GoogleCloudStorageHook()\n        summary = json.loads(gcs_hook.download(bucket, summary))\n        return validate_fn(summary)\n\n    evaluate_validation = PythonOperator(\n        task_id=(task_prefix + \"-validation\"),\n        python_callable=apply_validate_fn,\n        provide_context=True,\n        templates_dict={\"prediction_path\": prediction_path},\n        dag=dag)\n    evaluate_validation.set_upstream(evaluate_summary)\n\n    return evaluate_prediction, evaluate_summary, evaluate_validation"
+  },
+  {
+    "id": "bd8a72a0e0177fa1",
+    "query": "Creates the directory specified by path, creating intermediate directories",
+    "func_name": "mkdirs",
+    "repository": "apache/airflow",
+    "path": "airflow/utils/file.py",
+    "api": "os.umask",
+    "apis": [
+      "os.umask",
+      "os.makedirs",
+      "os.path.isdir"
+    ],
+    "code": "def mkdirs(path, mode):\n    try:\n        o_umask = os.umask(0)\n        os.makedirs(path, mode)\n    except OSError:\n        if not os.path.isdir(path):\n            raise\n    finally:\n        os.umask(o_umask)"
+  },
+  {
+    "id": "8da94fe01a7e6f20",
+    "query": "Get the current date and time in UTC",
+    "func_name": "utcnow",
+    "repository": "apache/airflow",
+    "path": "airflow/utils/timezone.py",
+    "api": "dt.datetime.utcnow",
+    "apis": [
+      "dt.datetime.utcnow",
+      "d.replace"
+    ],
+    "code": "def utcnow():\n\n    # pendulum utcnow() is not used as that sets a TimezoneInfo object\n    # instead of a Timezone. This is not pickable and also creates issues\n    # when using replace()\n    d = dt.datetime.utcnow()\n    d = d.replace(tzinfo=utc)\n\n    return d"
+  },
+  {
+    "id": "efb566cf1a9715ac",
+    "query": "Gets the epoch in the users timezone",
+    "func_name": "utc_epoch",
+    "repository": "apache/airflow",
+    "path": "airflow/utils/timezone.py",
+    "api": "dt.datetime",
+    "apis": [
+      "dt.datetime",
+      "d.replace"
+    ],
+    "code": "def utc_epoch():\n\n    # pendulum utcnow() is not used as that sets a TimezoneInfo object\n    # instead of a Timezone. This is not pickable and also creates issues\n    # when using replace()\n    d = dt.datetime(1970, 1, 1)\n    d = d.replace(tzinfo=utc)\n\n    return d"
+  },
+  {
+    "id": "9801ef7ff75e6a3f",
+    "query": "Returns the datetime with the default timezone added if timezone",
+    "func_name": "convert_to_utc",
+    "repository": "apache/airflow",
+    "path": "airflow/utils/timezone.py",
+    "api": "value.astimezone",
+    "apis": [
+      "value.astimezone",
+      "is_localized",
+      "pendulum.instance"
+    ],
+    "code": "def convert_to_utc(value):\n    if not value:\n        return value\n\n    if not is_localized(value):\n        value = pendulum.instance(value, TIMEZONE)\n\n    return value.astimezone(utc)"
+  },
+  {
+    "id": "31ded91fe7efcb7f",
+    "query": "Sets the environment variable `GOOGLE_APPLICATION_CREDENTIALS` with either:",
+    "func_name": "GKEPodOperator._set_env_from_extras",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/operators/gcp_container_operator.py",
+    "api": "tempfile.NamedTemporaryFile",
+    "apis": [
+      "tempfile.NamedTemporaryFile",
+      "service_key.write"
+    ],
+    "code": "def _set_env_from_extras(self, extras):\n        key_path = self._get_field(extras, 'key_path', False)\n        keyfile_json_str = self._get_field(extras, 'keyfile_dict', False)\n\n        if not key_path and not keyfile_json_str:\n            self.log.info('Using gcloud with application default credentials.')\n        elif key_path:\n            os.environ[G_APP_CRED] = key_path\n        else:\n            # Write service account JSON to secure file for gcloud to reference\n            service_key = tempfile.NamedTemporaryFile(delete=False)\n            service_key.write(keyfile_json_str)\n            os.environ[G_APP_CRED] = service_key.name\n            # Return file object to have a pointer to close after use,\n            # thus deleting from file system.\n            return service_key"
+  },
+  {
+    "id": "733941fa05524dba",
+    "query": "Establish a connection to druid broker.",
+    "func_name": "DruidDbApiHook.get_conn",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/druid_hook.py",
+    "api": "conn.extra_dejson.get",
+    "apis": [
+      "connect",
+      "conn.extra_dejson.get"
+    ],
+    "code": "def get_conn(self):\n        conn = self.get_connection(self.druid_broker_conn_id)\n        druid_broker_conn = connect(\n            host=conn.host,\n            port=conn.port,\n            path=conn.extra_dejson.get('endpoint', '/druid/v2/sql'),\n            scheme=conn.extra_dejson.get('schema', 'http')\n        )\n        self.log.info('Get the connection to druid broker on %s', conn.host)\n        return druid_broker_conn"
+  },
+  {
+    "id": "8d4882ee1aa642d4",
+    "query": "Returns http session for use with requests",
+    "func_name": "HttpHook.get_conn",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/http_hook.py",
+    "api": "requests.Session",
+    "apis": [
+      "requests.Session",
+      "session.headers.update"
+    ],
+    "code": "def get_conn(self, headers=None):\n        session = requests.Session()\n        if self.http_conn_id:\n            conn = self.get_connection(self.http_conn_id)\n\n            if \"://\" in conn.host:\n                self.base_url = conn.host\n            else:\n                # schema defaults to HTTP\n                schema = conn.schema if conn.schema else \"http\"\n                self.base_url = schema + \"://\" + conn.host\n\n            if conn.port:\n                self.base_url = self.base_url + \":\" + str(conn.port)\n            if conn.login:\n                session.auth = (conn.login, conn.password)\n            if conn.extra:\n                try:\n                    session.headers.update(conn.extra_dejson)\n                except TypeError:\n                    self.log.warn('Connection to %s has invalid extra field.', conn.host)\n        if headers:\n            session.headers.update(headers)\n\n        return session"
+  },
+  {
+    "id": "213f6943f9fec168",
+    "query": "Checks the status code and raise an AirflowException exception on non 2XX or 3XX",
+    "func_name": "HttpHook.check_response",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/http_hook.py",
+    "api": "response.raise_for_status",
+    "apis": [
+      "response.raise_for_status",
+      "AirflowException"
+    ],
+    "code": "def check_response(self, response):\n        try:\n            response.raise_for_status()\n        except requests.exceptions.HTTPError:\n            self.log.error(\"HTTP error: %s\", response.reason)\n            if self.method not in ['GET', 'HEAD']:\n                self.log.error(response.text)\n            raise AirflowException(str(response.status_code) + \":\" + response.reason)"
+  },
+  {
+    "id": "609f71b677a6518e",
+    "query": "Grabs extra options like timeout and actually runs the request,",
+    "func_name": "HttpHook.run_and_check",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/http_hook.py",
+    "api": "session.send",
+    "apis": [
+      "session.send",
+      "extra_options.get"
+    ],
+    "code": "def run_and_check(self, session, prepped_request, extra_options):\n        extra_options = extra_options or {}\n\n        try:\n            response = session.send(\n                prepped_request,\n                stream=extra_options.get(\"stream\", False),\n                verify=extra_options.get(\"verify\", True),\n                proxies=extra_options.get(\"proxies\", {}),\n                cert=extra_options.get(\"cert\"),\n                timeout=extra_options.get(\"timeout\"),\n                allow_redirects=extra_options.get(\"allow_redirects\", True))\n\n            if extra_options.get('check_response', True):\n                self.check_response(response)\n            return response\n\n        except requests.exceptions.ConnectionError as ex:\n            self.log.warn(str(ex) + ' Tenacity will retry to execute the operation')\n            raise ex"
+  },
+  {
+    "id": "21b48976c8d63187",
+    "query": "Contextmanager that will create and teardown a session.",
+    "func_name": "create_session",
+    "repository": "apache/airflow",
+    "path": "airflow/utils/db.py",
+    "api": "settings.Session",
+    "apis": [
+      "settings.Session",
+      "session.commit",
+      "session.close",
+      "session.rollback"
+    ],
+    "code": "def create_session():\n    session = settings.Session()\n    try:\n        yield session\n        session.commit()\n    except Exception:\n        session.rollback()\n        raise\n    finally:\n        session.close()"
+  },
+  {
+    "id": "3929c334c7d403f1",
+    "query": "Function decorator that provides a session if it isn't provided.",
+    "func_name": "provide_session",
+    "repository": "apache/airflow",
+    "path": "airflow/utils/db.py",
+    "api": "func_params.index",
+    "apis": [
+      "wraps",
+      "func",
+      "func_params.index",
+      "create_session"
+    ],
+    "code": "def provide_session(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        arg_session = 'session'\n\n        func_params = func.__code__.co_varnames\n        session_in_args = arg_session in func_params and \\\n            func_params.index(arg_session) < len(args)\n        session_in_kwargs = arg_session in kwargs\n\n        if session_in_kwargs or session_in_args:\n            return func(*args, **kwargs)\n        else:\n            with create_session() as session:\n                kwargs[arg_session] = session\n                return func(*args, **kwargs)\n\n    return wrapper"
+  },
+  {
+    "id": "9730a7f810aa6b8e",
+    "query": "Upload a file to Azure Blob Storage.",
+    "func_name": "FileToWasbOperator.execute",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/operators/file_to_wasb.py",
+    "api": "hook.load_file",
+    "apis": [
+      "WasbHook",
+      "hook.load_file",
+      "format"
+    ],
+    "code": "def execute(self, context):\n        hook = WasbHook(wasb_conn_id=self.wasb_conn_id)\n        self.log.info(\n            'Uploading %s to wasb://%s '\n            'as %s'.format(self.file_path, self.container_name, self.blob_name)\n        )\n        hook.load_file(self.file_path, self.container_name,\n                       self.blob_name, **self.load_options)"
+  },
+  {
+    "id": "bad1b1f715da628a",
+    "query": "Parses some DatabaseError to provide a better error message",
+    "func_name": "PrestoHook._get_pretty_exception_message",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/presto_hook.py",
+    "api": "hasattr",
+    "apis": [
+      "hasattr",
+      "format"
+    ],
+    "code": "def _get_pretty_exception_message(e):\n        if (hasattr(e, 'message') and\n            'errorName' in e.message and\n                'message' in e.message):\n            return ('{name}: {message}'.format(\n                    name=e.message['errorName'],\n                    message=e.message['message']))\n        else:\n            return str(e)"
+  },
+  {
+    "id": "a99f021e0e4cc982",
+    "query": "Get a set of records from Presto",
+    "func_name": "PrestoHook.get_records",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/presto_hook.py",
+    "api": "super.get_records",
+    "apis": [
+      "super.get_records",
+      "PrestoException"
+    ],
+    "code": "def get_records(self, hql, parameters=None):\n        try:\n            return super().get_records(\n                self._strip_sql(hql), parameters)\n        except DatabaseError as e:\n            raise PrestoException(self._get_pretty_exception_message(e))"
+  },
+  {
+    "id": "353135c7aaa2e447",
+    "query": "Get a pandas dataframe from a sql query.",
+    "func_name": "PrestoHook.get_pandas_df",
+    "repository": "apache/airflow",
+    "path": "airflow/hooks/presto_hook.py",
+    "api": "cursor.execute",
+    "apis": [
+      "cursor.execute",
+      "cursor.fetchall",
+      "pandas.DataFrame",
+      "PrestoException"
+    ],
+    "code": "def get_pandas_df(self, hql, parameters=None):\n        import pandas\n        cursor = self.get_cursor()\n        try:\n            cursor.execute(self._strip_sql(hql), parameters)\n            data = cursor.fetchall()\n        except DatabaseError as e:\n            raise PrestoException(self._get_pretty_exception_message(e))\n        column_descriptions = cursor.description\n        if data:\n            df = pandas.DataFrame(data)\n            df.columns = [c[0] for c in column_descriptions]\n        else:\n            df = pandas.DataFrame()\n        return df"
+  },
+  {
+    "id": "4358b2f0a17c7084",
+    "query": "Checks if a collection exists in CosmosDB.",
+    "func_name": "AzureCosmosDBHook.does_collection_exist",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_database_link"
+    ],
+    "code": "def does_collection_exist(self, collection_name, database_name=None):\n        if collection_name is None:\n            raise AirflowBadRequest(\"Collection name cannot be None.\")\n\n        existing_container = list(self.get_conn().QueryContainers(\n            get_database_link(self.__get_database_name(database_name)), {\n                \"query\": \"SELECT * FROM r WHERE r.id=@id\",\n                \"parameters\": [\n                    {\"name\": \"@id\", \"value\": collection_name}\n                ]\n            }))\n        if len(existing_container) == 0:\n            return False\n\n        return True"
+  },
+  {
+    "id": "dee1cbb2767e311d",
+    "query": "Creates a new collection in the CosmosDB database.",
+    "func_name": "AzureCosmosDBHook.create_collection",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_database_link"
+    ],
+    "code": "def create_collection(self, collection_name, database_name=None):\n        if collection_name is None:\n            raise AirflowBadRequest(\"Collection name cannot be None.\")\n\n        # We need to check to see if this container already exists so we don't try\n        # to create it twice\n        existing_container = list(self.get_conn().QueryContainers(\n            get_database_link(self.__get_database_name(database_name)), {\n                \"query\": \"SELECT * FROM r WHERE r.id=@id\",\n                \"parameters\": [\n                    {\"name\": \"@id\", \"value\": collection_name}\n                ]\n            }))\n\n        # Only create if we did not find it already existing\n        if len(existing_container) == 0:\n            self.get_conn().CreateContainer(\n                get_database_link(self.__get_database_name(database_name)),\n                {\"id\": collection_name})"
+  },
+  {
+    "id": "21c995603c0c858d",
+    "query": "Deletes an existing database in CosmosDB.",
+    "func_name": "AzureCosmosDBHook.delete_database",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_database_link"
+    ],
+    "code": "def delete_database(self, database_name):\n        if database_name is None:\n            raise AirflowBadRequest(\"Database name cannot be None.\")\n\n        self.get_conn().DeleteDatabase(get_database_link(database_name))"
+  },
+  {
+    "id": "6faf905a81c5f382",
+    "query": "Deletes an existing collection in the CosmosDB database.",
+    "func_name": "AzureCosmosDBHook.delete_collection",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_collection_link"
+    ],
+    "code": "def delete_collection(self, collection_name, database_name=None):\n        if collection_name is None:\n            raise AirflowBadRequest(\"Collection name cannot be None.\")\n\n        self.get_conn().DeleteContainer(\n            get_collection_link(self.__get_database_name(database_name), collection_name))"
+  },
+  {
+    "id": "e31fabb9b7eab3cb",
+    "query": "Inserts a new document (or updates an existing one) into an existing",
+    "func_name": "AzureCosmosDBHook.upsert_document",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "uuid.uuid4",
+    "apis": [
+      "AirflowBadRequest",
+      "get_collection_link",
+      "uuid.uuid4"
+    ],
+    "code": "def upsert_document(self, document, database_name=None, collection_name=None, document_id=None):\n        # Assign unique ID if one isn't provided\n        if document_id is None:\n            document_id = str(uuid.uuid4())\n\n        if document is None:\n            raise AirflowBadRequest(\"You cannot insert a None document\")\n\n        # Add document id if isn't found\n        if 'id' in document:\n            if document['id'] is None:\n                document['id'] = document_id\n        else:\n            document['id'] = document_id\n\n        created_document = self.get_conn().CreateItem(\n            get_collection_link(\n                self.__get_database_name(database_name),\n                self.__get_collection_name(collection_name)),\n            document)\n\n        return created_document"
+  },
+  {
+    "id": "d70cd4d6849e5f02",
+    "query": "Insert a list of new documents into an existing collection in the CosmosDB database.",
+    "func_name": "AzureCosmosDBHook.insert_documents",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "created_documents.append",
+    "apis": [
+      "AirflowBadRequest",
+      "created_documents.append",
+      "get_collection_link"
+    ],
+    "code": "def insert_documents(self, documents, database_name=None, collection_name=None):\n        if documents is None:\n            raise AirflowBadRequest(\"You cannot insert empty documents\")\n\n        created_documents = []\n        for single_document in documents:\n            created_documents.append(\n                self.get_conn().CreateItem(\n                    get_collection_link(\n                        self.__get_database_name(database_name),\n                        self.__get_collection_name(collection_name)),\n                    single_document))\n\n        return created_documents"
+  },
+  {
+    "id": "e6246f00aa4013a0",
+    "query": "Delete an existing document out of a collection in the CosmosDB database.",
+    "func_name": "AzureCosmosDBHook.delete_document",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_document_link"
+    ],
+    "code": "def delete_document(self, document_id, database_name=None, collection_name=None):\n        if document_id is None:\n            raise AirflowBadRequest(\"Cannot delete a document without an id\")\n\n        self.get_conn().DeleteItem(\n            get_document_link(\n                self.__get_database_name(database_name),\n                self.__get_collection_name(collection_name),\n                document_id))"
+  },
+  {
+    "id": "e7c274086b284c3e",
+    "query": "Get a document from an existing collection in the CosmosDB database.",
+    "func_name": "AzureCosmosDBHook.get_document",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_document_link"
+    ],
+    "code": "def get_document(self, document_id, database_name=None, collection_name=None):\n        if document_id is None:\n            raise AirflowBadRequest(\"Cannot get a document without an id\")\n\n        try:\n            return self.get_conn().ReadItem(\n                get_document_link(\n                    self.__get_database_name(database_name),\n                    self.__get_collection_name(collection_name),\n                    document_id))\n        except HTTPFailure:\n            return None"
+  },
+  {
+    "id": "8f34ec60ecbb4814",
+    "query": "Get a list of documents from an existing collection in the CosmosDB database via SQL query.",
+    "func_name": "AzureCosmosDBHook.get_documents",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/azure_cosmos_hook.py",
+    "api": "AirflowBadRequest",
+    "apis": [
+      "AirflowBadRequest",
+      "get_collection_link"
+    ],
+    "code": "def get_documents(self, sql_string, database_name=None, collection_name=None, partition_key=None):\n        if sql_string is None:\n            raise AirflowBadRequest(\"SQL query string cannot be None\")\n\n        # Query them in SQL\n        query = {'query': sql_string}\n\n        try:\n            result_iterable = self.get_conn().QueryItems(\n                get_collection_link(\n                    self.__get_database_name(database_name),\n                    self.__get_collection_name(collection_name)),\n                query,\n                partition_key)\n\n            return list(result_iterable)\n        except HTTPFailure:\n            return None"
+  },
+  {
+    "id": "0d838114033c5bf3",
+    "query": "Return python code of a given dag_id.",
+    "func_name": "get_code",
+    "repository": "apache/airflow",
+    "path": "airflow/api/common/experimental/get_code.py",
+    "api": "settings.Session",
+    "apis": [
+      "settings.Session",
+      "session.query.filter.first",
+      "session.close",
+      "format",
+      "DagNotFound",
+      "session.query.filter",
+      "wwwutils.open_maybe_zipped",
+      "f.read",
+      "AirflowException",
+      "session.query"
+    ],
+    "code": "def get_code(dag_id):\n    session = settings.Session()\n    DM = models.DagModel\n    dag = session.query(DM).filter(DM.dag_id == dag_id).first()\n    session.close()\n    # Check DAG exists.\n    if dag is None:\n        error_message = \"Dag id {} not found\".format(dag_id)\n        raise DagNotFound(error_message)\n\n    try:\n        with wwwutils.open_maybe_zipped(dag.fileloc, 'r') as f:\n            code = f.read()\n            return code\n    except IOError as e:\n        error_message = \"Error {} while reading Dag id {} Code\".format(str(e), dag_id)\n        raise AirflowException(error_message)"
+  },
+  {
+    "id": "28b6a02c34e58cd4",
+    "query": "Uploads zip file with sources.",
+    "func_name": "GcfHook.upload_function_zip",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_function_hook.py",
+    "api": "response.get",
+    "apis": [
+      "response.get",
+      "open",
+      "requests.put"
+    ],
+    "code": "def upload_function_zip(self, location, zip_path, project_id=None):\n        response = self.get_conn().projects().locations().functions().generateUploadUrl(\n            parent=self._full_location(project_id, location)\n        ).execute(num_retries=self.num_retries)\n        upload_url = response.get('uploadUrl')\n        with open(zip_path, 'rb') as fp:\n            requests.put(\n                url=upload_url,\n                data=fp,\n                # Those two headers needs to be specified according to:\n                # https://cloud.google.com/functions/docs/reference/rest/v1/projects.locations.functions/generateUploadUrl\n                # nopep8\n                headers={\n                    'Content-type': 'application/zip',\n                    'x-goog-content-length-range': '0,104857600',\n                }\n            )\n        return upload_url"
+  },
+  {
+    "id": "4ba7dc7f2512c648",
+    "query": "Publishes messages to a Pub/Sub topic.",
+    "func_name": "PubSubHook.publish",
+    "repository": "apache/airflow",
+    "path": "airflow/contrib/hooks/gcp_pubsub_hook.py",
+    "api": "request.execute",
+    "apis": [
+      "_format_topic",
+      "request.execute",
+      "PubSubException",
+      "format"
+    ],
+    "code": "def publish(self, project, topic, messages):\n        body = {'messages': messages}\n        full_topic = _format_topic(project, topic)\n        request = self.get_conn().projects().topics().publish(\n            topic=full_topic, body=body)\n        try:\n            request.execute(num_retries=self.num_retries)\n        except HttpError as e:\n            raise PubSubException(\n                'Error publishing to topic {}'.format(full_topic), e)"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "model": "models/bge-reranker-v2-m3",
+  "split": "validation",
+  "device": "cuda",
+  "queries": 1000,
+  "top_n": 20,
+  "feature_alpha": 0.7,
+  "gold_in_stage1_topn": 884,
+  "gold_in_stage1_topn_rate": 0.884,
+  "base": {
+    "queries": 1000,
+    "mrr_at_k": 0.5974321428571429,
+    "recall_at_k": 0.82,
+    "k": 10
+  },
+  "stage1_both": {
+    "queries": 1000,
+    "mrr_at_k": 0.6598222222222222,
+    "recall_at_k": 0.849,
+    "k": 10
+  },
+  "stage2_cross_encoder": {
+    "queries": 1000,
+    "mrr_at_k": 0.6698480158730159,
+    "recall_at_k": 0.862,
+    "k": 10
+  },
+  "mean_cross_encoder_seconds": 0.17551496243290604,
+  "total_seconds": 185.3
+}

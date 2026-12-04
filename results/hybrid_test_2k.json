@@ -1,0 +1,125 @@
+{
+  "metrics": {
+    "queries": 500,
+    "mrr_at_k": 0.5304230158730159,
+    "recall_at_k": 0.794,
+    "k": 10,
+    "method": "rrf(bm25,semantic)",
+    "split": "test",
+    "lexical_weight": 0.5,
+    "semantic_weight": 0.5,
+    "rrf_k": 60
+  },
+  "examples": [
+    {
+      "query_id": "006c43c4eefb8f9a",
+      "top5": [
+        "c235cf061739af6e",
+        "7d68879ba85fa652",
+        "cb5738829c5370cc",
+        "07d19867abbbd5d0",
+        "ebe2b6aa6a03d164"
+      ],
+      "gold": "006c43c4eefb8f9a"
+    },
+    {
+      "query_id": "01646870afd5fde9",
+      "top5": [
+        "01646870afd5fde9",
+        "3861c110b89019e3",
+        "5712cd864dddf3a3",
+        "20a9144d16ce6e6a",
+        "48423ffdc569f4bc"
+      ],
+      "gold": "01646870afd5fde9"
+    },
+    {
+      "query_id": "017f076cd64a0578",
+      "top5": [
+        "e210edece34519d7",
+        "fc9e426d2e69e287",
+        "017f076cd64a0578",
+        "c028fb3a7508ecb1",
+        "2f9571bea83f7a29"
+      ],
+      "gold": "017f076cd64a0578"
+    },
+    {
+      "query_id": "0200cc7b1070fb30",
+      "top5": [
+        "0200cc7b1070fb30",
+        "bf50732428fcc29d",
+        "d16718d15f95cec3",
+        "027fa8ccc51de759",
+        "b5f2c660bc90bf11"
+      ],
+      "gold": "0200cc7b1070fb30"
+    },
+    {
+      "query_id": "0236048c557bab77",
+      "top5": [
+        "b63654d26fa5fdc0",
+        "0236048c557bab77",
+        "3dc83a972ad532c9",
+        "ab21bb6b87a458e3",
+        "06d6099ad6b203c2"
+      ],
+      "gold": "0236048c557bab77"
+    },
+    {
+      "query_id": "027fa8ccc51de759",
+      "top5": [
+        "027fa8ccc51de759",
+        "bf50732428fcc29d",
+        "d16718d15f95cec3",
+        "db0f67f07af463fc",
+        "1c6e1b345b9ba14c"
+      ],
+      "gold": "027fa8ccc51de759"
+    },
+    {
+      "query_id": "0304a2dc8629c834",
+      "top5": [
+        "51247dd5731365d1",
+        "6eab3fd4188ef0e7",
+        "a1ad4a786a26db05",
+        "a0d950a563b1184a",
+        "36c4f6a27d647517"
+      ],
+      "gold": "0304a2dc8629c834"
+    },
+    {
+      "query_id": "03bc2c5a092c335d",
+      "top5": [
+        "46debab0b9b51965",
+        "415da78b7bc9beb7",
+        "d74b68878c68715a",
+        "f47272a39c321ef8",
+        "cb5738829c5370cc"
+      ],
+      "gold": "03bc2c5a092c335d"
+    },
+    {
+      "query_id": "03f4ae23b62222d4",
+      "top5": [
+        "ef403d48c078846a",
+        "5a6fdec790469921",
+        "03f4ae23b62222d4",
+        "dcf26141931563a0",
+        "c164829f3b4f5209"
+      ],
+      "gold": "03f4ae23b62222d4"
+    },
+    {
+      "query_id": "056beaa373ca50ac",
+      "top5": [
+        "547d75f5b8fedafe",
+        "fb7ad467e7bd2031",
+        "55b21bc50629c4b2",
+        "828d0e25c309302b",
+        "fcc4cbe9a81d556c"
+      ],
+      "gold": "056beaa373ca50ac"
+    }
+  ]
+}

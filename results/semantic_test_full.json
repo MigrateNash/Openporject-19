@@ -1,0 +1,348 @@
+{
+  "metrics": {
+    "queries": 19785,
+    "mrr_at_k": 0.5458836259632317,
+    "recall_at_k": 0.7364164771291383,
+    "k": 10,
+    "method": "unixcoder_mean_pool_cosine",
+    "model": "/home/jwshan/hsieh_codes/kyt/code_search/models/unixcoder-base",
+    "device": "cuda",
+    "split": "test",
+    "candidates": 19785,
+    "encode_seconds": 0.0,
+    "mean_query_ms": 0.07,
+    "p95_query_ms": 0.1
+  },
+  "examples": [
+    {
+      "query": "Extracts video ID from URL.",
+      "gold_func": "YouTube.get_vid_from_url",
+      "gold_repo": "soimort/you-get",
+      "rank": 5,
+      "top5": [
+        {
+          "func_name": "VK._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.5057
+        },
+        {
+          "func_name": "Video.entry",
+          "repository": "laplacesdemon/django-youtube",
+          "score": 0.4725
+        },
+        {
+          "func_name": "Euronews._get_vod_stream",
+          "repository": "streamlink/streamlink",
+          "score": 0.4655
+        },
+        {
+          "func_name": "LiveEdu._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.4348
+        },
+        {
+          "func_name": "YouTube.get_vid_from_url",
+          "repository": "soimort/you-get",
+          "score": 0.4306
+        }
+      ]
+    },
+    {
+      "query": "Downloads Dailymotion videos by URL.",
+      "gold_func": "dailymotion_download",
+      "gold_repo": "soimort/you-get",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "Video.entry",
+          "repository": "laplacesdemon/django-youtube",
+          "score": 0.464
+        },
+        {
+          "func_name": "dailymotion_download",
+          "repository": "soimort/you-get",
+          "score": 0.4418
+        },
+        {
+          "func_name": "Euronews._get_vod_stream",
+          "repository": "streamlink/streamlink",
+          "score": 0.4306
+        },
+        {
+          "func_name": "YouTube.get_vid_from_url",
+          "repository": "soimort/you-get",
+          "score": 0.4144
+        },
+        {
+          "func_name": "VK._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.3915
+        }
+      ]
+    },
+    {
+      "query": "Downloads a Sina video by its unique vid.\n    http://video.sina.com.cn/",
+      "gold_func": "sina_download_by_vid",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 0.5148
+        },
+        {
+          "func_name": "YouTube.get_vid_from_url",
+          "repository": "soimort/you-get",
+          "score": 0.4527
+        },
+        {
+          "func_name": "Video.entry",
+          "repository": "laplacesdemon/django-youtube",
+          "score": 0.4402
+        },
+        {
+          "func_name": "Euronews._get_vod_stream",
+          "repository": "streamlink/streamlink",
+          "score": 0.4259
+        },
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 0.4149
+        }
+      ]
+    },
+    {
+      "query": "Downloads a Sina video by its unique vkey.\n    http://video.sina.com/",
+      "gold_func": "sina_download_by_vkey",
+      "gold_repo": "soimort/you-get",
+      "rank": 3,
+      "top5": [
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 0.5019
+        },
+        {
+          "func_name": "Euronews._get_vod_stream",
+          "repository": "streamlink/streamlink",
+          "score": 0.473
+        },
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 0.4699
+        },
+        {
+          "func_name": "Video.entry",
+          "repository": "laplacesdemon/django-youtube",
+          "score": 0.4683
+        },
+        {
+          "func_name": "ITVPlayer._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.4567
+        }
+      ]
+    },
+    {
+      "query": "Downloads Sina videos by URL.",
+      "gold_func": "sina_download",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "dailymotion_download",
+          "repository": "soimort/you-get",
+          "score": 0.4392
+        },
+        {
+          "func_name": "Euronews._get_vod_stream",
+          "repository": "streamlink/streamlink",
+          "score": 0.4224
+        },
+        {
+          "func_name": "sina_download_by_vid",
+          "repository": "soimort/you-get",
+          "score": 0.4081
+        },
+        {
+          "func_name": "Streamlink.streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.4065
+        },
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 0.4059
+        }
+      ]
+    },
+    {
+      "query": "Source: Android mobile",
+      "gold_func": "veoh_download_by_id",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "Device.name",
+          "repository": "analytehealth/django-analytics",
+          "score": 0.5238
+        },
+        {
+          "func_name": "get_supported_platform",
+          "repository": "cloud9ers/gurumate",
+          "score": 0.3064
+        },
+        {
+          "func_name": "Player.previous",
+          "repository": "mental32/spotify.py",
+          "score": 0.3055
+        },
+        {
+          "func_name": "get_browser",
+          "repository": "elliterate/capybara.py",
+          "score": 0.2994
+        },
+        {
+          "func_name": "Collection.remove_device",
+          "repository": "attm2x/m2x-python",
+          "score": 0.2987
+        }
+      ]
+    },
+    {
+      "query": "Extracts video ID from live.qq.com.",
+      "gold_func": "QiE.get_vid_from_url",
+      "gold_repo": "soimort/you-get",
+      "rank": 6,
+      "top5": [
+        {
+          "func_name": "Video.entry",
+          "repository": "laplacesdemon/django-youtube",
+          "score": 0.5682
+        },
+        {
+          "func_name": "DailyMotion.get_live_id",
+          "repository": "streamlink/streamlink",
+          "score": 0.5139
+        },
+        {
+          "func_name": "VK._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.4924
+        },
+        {
+          "func_name": "OlympicChannel._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.4763
+        },
+        {
+          "func_name": "ITVPlayer._get_streams",
+          "repository": "streamlink/streamlink",
+          "score": 0.4757
+        }
+      ]
+    },
+    {
+      "query": "Format text with color or other effects into ANSI escaped string.",
+      "gold_func": "sprint",
+      "gold_repo": "soimort/you-get",
+      "rank": 6,
+      "top5": [
+        {
+          "func_name": "_get_ansi_code",
+          "repository": "PyCQA/pylint",
+          "score": 0.5376
+        },
+        {
+          "func_name": "Colored.color",
+          "repository": "Julian/Ivoire",
+          "score": 0.5056
+        },
+        {
+          "func_name": "colorize_ansi",
+          "repository": "PyCQA/pylint",
+          "score": 0.4658
+        },
+        {
+          "func_name": "get_colors",
+          "repository": "cloud9ers/gurumate",
+          "score": 0.4349
+        },
+        {
+          "func_name": "AnsiCodeProcessor.split_string",
+          "repository": "cloud9ers/gurumate",
+          "score": 0.4343
+        }
+      ]
+    },
+    {
+      "query": "Print a log message to standard error.",
+      "gold_func": "print_log",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "perr",
+          "repository": "nicfit/nicfit.py",
+          "score": 0.6408
+        },
+        {
+          "func_name": "Context.emit",
+          "repository": "rackerlabs/timid",
+          "score": 0.5931
+        },
+        {
+          "func_name": "SRegistryMessage.emit",
+          "repository": "singularityhub/sregistry-cli",
+          "score": 0.5903
+        },
+        {
+          "func_name": "init_log",
+          "repository": "Clinical-Genomics/scout",
+          "score": 0.5713
+        },
+        {
+          "func_name": "ExtensionDebugger.debug",
+          "repository": "rackerlabs/timid",
+          "score": 0.5427
+        }
+      ]
+    },
+    {
+      "query": "Print an error log message.",
+      "gold_func": "e",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "perr",
+          "repository": "nicfit/nicfit.py",
+          "score": 0.5617
+        },
+        {
+          "func_name": "Provider._handle_exception",
+          "repository": "NateFerrero/oauth2lib",
+          "score": 0.4507
+        },
+        {
+          "func_name": "S4cmdLoggingClass.get_loggers",
+          "repository": "bloomreach/s4cmd",
+          "score": 0.4502
+        },
+        {
+          "func_name": "SRegistryMessage.emit",
+          "repository": "singularityhub/sregistry-cli",
+          "score": 0.4332
+        },
+        {
+          "func_name": "init_log",
+          "repository": "Clinical-Genomics/scout",
+          "score": 0.4315
+        }
+      ]
+    }
+  ]
+}

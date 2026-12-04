@@ -1,0 +1,347 @@
+{
+  "metrics": {
+    "queries": 500,
+    "mrr_at_k": 0.4569206349206349,
+    "recall_at_k": 0.716,
+    "k": 10,
+    "method": "bm25",
+    "split": "test",
+    "candidates": 2000,
+    "top_n": 100,
+    "build_seconds": 0.286,
+    "mean_query_ms": 1.54,
+    "p95_query_ms": 2.47
+  },
+  "examples": [
+    {
+      "query": "Extracts video ID from URL.",
+      "gold_func": "YouTube.get_vid_from_url",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "get_video_url_from_video_id",
+          "repository": "soimort/you-get",
+          "score": 14.3368
+        },
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 14.1517
+        },
+        {
+          "func_name": "cbs_download",
+          "repository": "soimort/you-get",
+          "score": 12.7802
+        },
+        {
+          "func_name": "CloudVideoIntelligenceHook.annotate_video",
+          "repository": "apache/airflow",
+          "score": 12.6765
+        },
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 12.2005
+        }
+      ]
+    },
+    {
+      "query": "Downloads Dailymotion videos by URL.",
+      "gold_func": "dailymotion_download",
+      "gold_repo": "soimort/you-get",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "download_url",
+          "repository": "pytorch/vision",
+          "score": 12.9398
+        },
+        {
+          "func_name": "dailymotion_download",
+          "repository": "soimort/you-get",
+          "score": 12.2552
+        },
+        {
+          "func_name": "GCSTaskHandler.parse_gcs_url",
+          "repository": "apache/airflow",
+          "score": 6.5213
+        },
+        {
+          "func_name": "YouTube.get_vid_from_url",
+          "repository": "soimort/you-get",
+          "score": 6.4755
+        },
+        {
+          "func_name": "verify_cert",
+          "repository": "deepmipt/DeepPavlov",
+          "score": 6.4198
+        }
+      ]
+    },
+    {
+      "query": "Downloads a Sina video by its unique vid.",
+      "gold_func": "sina_download_by_vid",
+      "gold_repo": "soimort/you-get",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 31.5469
+        },
+        {
+          "func_name": "sina_download_by_vid",
+          "repository": "soimort/you-get",
+          "score": 24.4789
+        },
+        {
+          "func_name": "acfun_download_by_vid",
+          "repository": "soimort/you-get",
+          "score": 16.872
+        },
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 16.1723
+        },
+        {
+          "func_name": "_deduplicate_indexed_slices",
+          "repository": "deepmipt/DeepPavlov",
+          "score": 11.2632
+        }
+      ]
+    },
+    {
+      "query": "Downloads a Sina video by its unique vkey.",
+      "gold_func": "sina_download_by_vkey",
+      "gold_repo": "soimort/you-get",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 29.7031
+        },
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 28.4461
+        },
+        {
+          "func_name": "sina_download_by_vid",
+          "repository": "soimort/you-get",
+          "score": 13.8618
+        },
+        {
+          "func_name": "_deduplicate_indexed_slices",
+          "repository": "deepmipt/DeepPavlov",
+          "score": 11.2632
+        },
+        {
+          "func_name": "CloudVideoIntelligenceHook.annotate_video",
+          "repository": "apache/airflow",
+          "score": 10.7869
+        }
+      ]
+    },
+    {
+      "query": "Downloads Sina videos by URL.",
+      "gold_func": "sina_download",
+      "gold_repo": "soimort/you-get",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "sina_download_by_vkey",
+          "repository": "soimort/you-get",
+          "score": 15.7905
+        },
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 15.127
+        },
+        {
+          "func_name": "download_url",
+          "repository": "pytorch/vision",
+          "score": 12.9398
+        },
+        {
+          "func_name": "acfun_download_by_vid",
+          "repository": "soimort/you-get",
+          "score": 8.0887
+        },
+        {
+          "func_name": "sina_download_by_vid",
+          "repository": "soimort/you-get",
+          "score": 7.4506
+        }
+      ]
+    },
+    {
+      "query": "Source: Android mobile",
+      "gold_func": "veoh_download_by_id",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "GoogleCloudStorageHook.copy",
+          "repository": "apache/airflow",
+          "score": 9.4015
+        },
+        {
+          "func_name": "GoogleCloudStorageHook.rewrite",
+          "repository": "apache/airflow",
+          "score": 9.2277
+        },
+        {
+          "func_name": "BigQueryBaseCursor.run_copy",
+          "repository": "apache/airflow",
+          "score": 9.1356
+        },
+        {
+          "func_name": "S3Hook.copy_object",
+          "repository": "apache/airflow",
+          "score": 8.9404
+        },
+        {
+          "func_name": "move_dimension",
+          "repository": "tensorflow/probability",
+          "score": 8.8082
+        }
+      ]
+    },
+    {
+      "query": "Extracts video ID from live.qq.com.",
+      "gold_func": "QiE.get_vid_from_url",
+      "gold_repo": "soimort/you-get",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "QiE.get_vid_from_url",
+          "repository": "soimort/you-get",
+          "score": 29.1681
+        },
+        {
+          "func_name": "CloudVideoIntelligenceHook.annotate_video",
+          "repository": "apache/airflow",
+          "score": 12.6765
+        },
+        {
+          "func_name": "get_video_url_from_video_id",
+          "repository": "soimort/you-get",
+          "score": 12.2164
+        },
+        {
+          "func_name": "TaskInstance.clear_xcom_data",
+          "repository": "apache/airflow",
+          "score": 11.7303
+        },
+        {
+          "func_name": "sina_download",
+          "repository": "soimort/you-get",
+          "score": 11.6882
+        }
+      ]
+    },
+    {
+      "query": "Format text with color or other effects into ANSI escaped string.",
+      "gold_func": "sprint",
+      "gold_repo": "soimort/you-get",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "sprint",
+          "repository": "soimort/you-get",
+          "score": 30.5886
+        },
+        {
+          "func_name": "build_effects_to_residuals_matrix",
+          "repository": "tensorflow/probability",
+          "score": 17.2075
+        },
+        {
+          "func_name": "SqoopHook.export_table",
+          "repository": "apache/airflow",
+          "score": 15.974
+        },
+        {
+          "func_name": "main",
+          "repository": "h2oai/h2o-3",
+          "score": 14.0054
+        },
+        {
+          "func_name": "NVD3Chart.add_serie",
+          "repository": "apache/airflow",
+          "score": 13.6441
+        }
+      ]
+    },
+    {
+      "query": "Print a log message to standard error.",
+      "gold_func": "print_log",
+      "gold_repo": "soimort/you-get",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "delete_dag",
+          "repository": "apache/airflow",
+          "score": 12.9629
+        },
+        {
+          "func_name": "e",
+          "repository": "soimort/you-get",
+          "score": 12.2089
+        },
+        {
+          "func_name": "wtf",
+          "repository": "soimort/you-get",
+          "score": 12.2089
+        },
+        {
+          "func_name": "trigger_dag",
+          "repository": "apache/airflow",
+          "score": 9.881
+        },
+        {
+          "func_name": "deprecated",
+          "repository": "h2oai/h2o-3",
+          "score": 9.8632
+        }
+      ]
+    },
+    {
+      "query": "Print an error log message.",
+      "gold_func": "e",
+      "gold_repo": "soimort/you-get",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "delete_dag",
+          "repository": "apache/airflow",
+          "score": 12.9629
+        },
+        {
+          "func_name": "e",
+          "repository": "soimort/you-get",
+          "score": 12.2089
+        },
+        {
+          "func_name": "wtf",
+          "repository": "soimort/you-get",
+          "score": 12.2089
+        },
+        {
+          "func_name": "trigger_dag",
+          "repository": "apache/airflow",
+          "score": 9.881
+        },
+        {
+          "func_name": "deprecated",
+          "repository": "h2oai/h2o-3",
+          "score": 9.8632
+        }
+      ]
+    }
+  ]
+}

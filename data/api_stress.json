@@ -1,0 +1,127 @@
+[
+  {
+    "id": "90912f3105549984",
+    "query": "Use match1 to extract the video ID from a URL.",
+    "api": "match1"
+  },
+  {
+    "id": "8c9aeb543a8b22c3",
+    "query": "Use json.loads to parse the Dailymotion video information.",
+    "api": "json.loads"
+  },
+  {
+    "id": "0b603b059a0dceaf",
+    "query": "Use log.wtf to log an error while downloading a Sina video by vid.",
+    "api": "log.wtf"
+  },
+  {
+    "id": "a13b0973e512f27e",
+    "query": "Call url_info to fetch the Sina video information for a vkey.",
+    "api": "url_info"
+  },
+  {
+    "id": "df07fd0cbddbd16a",
+    "query": "Use get_content to download a CBS video by URL.",
+    "api": "get_content"
+  },
+  {
+    "id": "96fd4fcc2f95b9e0",
+    "query": "Use re.search to extract the video ID from a live.qq.com URL.",
+    "api": "re.search"
+  },
+  {
+    "id": "e4455bd4adc83809",
+    "query": "Use sys.stderr.write to print a log message to standard error.",
+    "api": "sys.stderr.write"
+  },
+  {
+    "id": "6a3074c455b1724b",
+    "query": "Use sys.exit to print an error log message and exit.",
+    "api": "sys.exit"
+  },
+  {
+    "id": "a11b21b2675f37e8",
+    "query": "Use random.random to build a video URL from a video ID.",
+    "api": "random.random"
+  },
+  {
+    "id": "34b6a2db9291ac39",
+    "query": "Use text.translate to convert a string to a valid filename.",
+    "api": "text.translate"
+  },
+  {
+    "id": "c75e85faec6ede05",
+    "query": "Use struct.unpack to get the terminal width and height.",
+    "api": "struct.unpack"
+  },
+  {
+    "id": "81fa35ff67b463d8",
+    "query": "Use parse.parse_qs to parse a URL query parameter.",
+    "api": "parse.parse_qs"
+  },
+  {
+    "id": "87d1e653e3c1840a",
+    "query": "Use os.path.join to build the object path when checking whether new files were uploaded.",
+    "api": "os.path.join"
+  },
+  {
+    "id": "0f6c529d88688eb0",
+    "query": "Use sys._current_frames.items to print stack traces when receiving SIGQUIT.",
+    "api": "sys._current_frames.items"
+  },
+  {
+    "id": "07d19867abbbd5d0",
+    "query": "Use dag.get_task to find unmet dependencies for a task instance.",
+    "api": "dag.get_task"
+  },
+  {
+    "id": "072b0ea81bcf05a7",
+    "query": "Use DagRun.find to return the state of a DagRun.",
+    "api": "DagRun.find"
+  },
+  {
+    "id": "1dd760a179235923",
+    "query": "Use os.environ.copy to run a bash command in a temporary directory.",
+    "api": "os.environ.copy"
+  },
+  {
+    "id": "b6c2d4d9751c900f",
+    "query": "Use connection.parse_from_uri to create a database connection from a URI.",
+    "api": "connection.parse_from_uri"
+  },
+  {
+    "id": "8d4882ee1aa642d4",
+    "query": "Use requests.Session to return an HTTP session.",
+    "api": "requests.Session"
+  },
+  {
+    "id": "213f6943f9fec168",
+    "query": "Use response.raise_for_status to raise on non-2XX HTTP status codes.",
+    "api": "response.raise_for_status"
+  },
+  {
+    "id": "9730a7f810aa6b8e",
+    "query": "Use hook.load_file to upload a file to Azure Blob Storage.",
+    "api": "hook.load_file"
+  },
+  {
+    "id": "353135c7aaa2e447",
+    "query": "Use cursor.execute to get a pandas dataframe from a SQL query.",
+    "api": "cursor.execute"
+  },
+  {
+    "id": "440997d5ff608d8f",
+    "query": "Use base64.b64encode to encode model evaluation data.",
+    "api": "base64.b64encode"
+  },
+  {
+    "id": "8da94fe01a7e6f20",
+    "query": "Use dt.datetime.utcnow to get the current UTC date and time.",
+    "api": "dt.datetime.utcnow"
+  },
+  {
+    "id": "9b23ee1022ecc7f7",
+    "query": "Use conn.extra_dejson.get to fetch connection parameters as a dict.",
+    "api": "conn.extra_dejson.get"
+  }
+]

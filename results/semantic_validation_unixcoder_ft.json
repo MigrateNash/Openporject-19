@@ -1,0 +1,348 @@
+{
+  "metrics": {
+    "queries": 19454,
+    "mrr_at_k": 0.71211110947926,
+    "recall_at_k": 0.8889174462835406,
+    "k": 10,
+    "method": "unixcoder_mean_pool_cosine",
+    "model": "models/unixcoder-finetuned",
+    "device": "cuda",
+    "split": "validation",
+    "candidates": 19454,
+    "encode_seconds": 39.7,
+    "mean_query_ms": 0.08,
+    "p95_query_ms": 0.1
+  },
+  "examples": [
+    {
+      "query": "Save model to a pickle located at `path`",
+      "gold_func": "ActWrapper.save_act",
+      "gold_repo": "openai/baselines",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "RolloutWorker.save_policy",
+          "repository": "openai/baselines",
+          "score": 0.7414
+        },
+        {
+          "func_name": "ActWrapper.save_act",
+          "repository": "openai/baselines",
+          "score": 0.7275
+        },
+        {
+          "func_name": "Model._getModelPickleFilePath",
+          "repository": "numenta/nupic",
+          "score": 0.7003
+        },
+        {
+          "func_name": "Collection.save",
+          "repository": "Becksteinlab/GromacsWrapper",
+          "score": 0.6696
+        },
+        {
+          "func_name": "pickle_load",
+          "repository": "openai/baselines",
+          "score": 0.6459
+        }
+      ]
+    },
+    {
+      "query": "CNN from Nature paper.",
+      "gold_func": "nature_cnn",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "nature_cnn",
+          "repository": "openai/baselines",
+          "score": 0.5482
+        },
+        {
+          "func_name": "CNN2d",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.4533
+        },
+        {
+          "func_name": "NGramCorpus.get_count",
+          "repository": "chrislit/abydos",
+          "score": 0.4047
+        },
+        {
+          "func_name": "hundred_neurons_mix_stimulated",
+          "repository": "annoviko/pyclustering",
+          "score": 0.4046
+        },
+        {
+          "func_name": "CAT",
+          "repository": "cokelaer/spectrum",
+          "score": 0.4019
+        }
+      ]
+    },
+    {
+      "query": "Stack of fully-connected layers to be used in a policy / q-function approximator",
+      "gold_func": "mlp",
+      "gold_repo": "openai/baselines",
+      "rank": 2,
+      "top5": [
+        {
+          "func_name": "QDemoModel.tf_combined_loss",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.4365
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 0.435
+        },
+        {
+          "func_name": "VectorLayer.layers",
+          "repository": "DigitalGlobe/gbdxtools",
+          "score": 0.4318
+        },
+        {
+          "func_name": "lstm",
+          "repository": "openai/baselines",
+          "score": 0.4229
+        },
+        {
+          "func_name": "q_retrace",
+          "repository": "openai/baselines",
+          "score": 0.402
+        }
+      ]
+    },
+    {
+      "query": "Builds LSTM (Long-Short Term Memory) network to be used in a policy.",
+      "gold_func": "lstm",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "lstm",
+          "repository": "openai/baselines",
+          "score": 0.7099
+        },
+        {
+          "func_name": "mlp",
+          "repository": "openai/baselines",
+          "score": 0.5861
+        },
+        {
+          "func_name": "initialize_rnn_state",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.5243
+        },
+        {
+          "func_name": "createNetwork",
+          "repository": "numenta/nupic",
+          "score": 0.5171
+        },
+        {
+          "func_name": "learn",
+          "repository": "openai/baselines",
+          "score": 0.4712
+        }
+      ]
+    },
+    {
+      "query": "If you want to register your own network outside models.py, you just need:",
+      "gold_func": "get_network_builder",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "Plugin.register",
+          "repository": "klen/muffin-peewee",
+          "score": 0.4667
+        },
+        {
+          "func_name": "AlgoliaEngine.register",
+          "repository": "algolia/algoliasearch-django",
+          "score": 0.4665
+        },
+        {
+          "func_name": "register",
+          "repository": "algolia/algoliasearch-django",
+          "score": 0.4587
+        },
+        {
+          "func_name": "ModelManager.register",
+          "repository": "foxx/peewee-extras",
+          "score": 0.4511
+        },
+        {
+          "func_name": "TensorHub.save_model",
+          "repository": "tensorlayer/tensorlayer",
+          "score": 0.4392
+        }
+      ]
+    },
+    {
+      "query": "This model takes as input an observation and returns values of all actions.",
+      "gold_func": "mlp",
+      "gold_repo": "openai/baselines",
+      "rank": 0,
+      "top5": [
+        {
+          "func_name": "PolicyWithValue.step",
+          "repository": "openai/baselines",
+          "score": 0.6317
+        },
+        {
+          "func_name": "Agent.act",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.6245
+        },
+        {
+          "func_name": "Model.act",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.5429
+        },
+        {
+          "func_name": "Agent.atomic_observe",
+          "repository": "tensorforce/tensorforce",
+          "score": 0.5388
+        },
+        {
+          "func_name": "build_act",
+          "repository": "openai/baselines",
+          "score": 0.5351
+        }
+      ]
+    },
+    {
+      "query": "Create a wrapped, monitored SubprocVecEnv for Atari and MuJoCo.",
+      "gold_func": "make_vec_env",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "make_vec_env",
+          "repository": "openai/baselines",
+          "score": 0.5565
+        },
+        {
+          "func_name": "make_mujoco_env",
+          "repository": "openai/baselines",
+          "score": 0.5225
+        },
+        {
+          "func_name": "_subproc_worker",
+          "repository": "openai/baselines",
+          "score": 0.472
+        },
+        {
+          "func_name": "wrap_deepmind_retro",
+          "repository": "openai/baselines",
+          "score": 0.3643
+        },
+        {
+          "func_name": "wrap_deepmind",
+          "repository": "openai/baselines",
+          "score": 0.3626
+        }
+      ]
+    },
+    {
+      "query": "Create a wrapped, monitored gym.Env for MuJoCo.",
+      "gold_func": "make_mujoco_env",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "make_mujoco_env",
+          "repository": "openai/baselines",
+          "score": 0.7261
+        },
+        {
+          "func_name": "wrap_deepmind",
+          "repository": "openai/baselines",
+          "score": 0.5274
+        },
+        {
+          "func_name": "make_vec_env",
+          "repository": "openai/baselines",
+          "score": 0.5242
+        },
+        {
+          "func_name": "wrap_deepmind_retro",
+          "repository": "openai/baselines",
+          "score": 0.4889
+        },
+        {
+          "func_name": "cached_make_env",
+          "repository": "openai/baselines",
+          "score": 0.4605
+        }
+      ]
+    },
+    {
+      "query": "Create an argparse.ArgumentParser for run_mujoco.py.",
+      "gold_func": "common_arg_parser",
+      "gold_repo": "openai/baselines",
+      "rank": 3,
+      "top5": [
+        {
+          "func_name": "get_argument_parser",
+          "repository": "linkedin/naarad",
+          "score": 0.6405
+        },
+        {
+          "func_name": "get_parser",
+          "repository": "stratis-storage/into-dbus-python",
+          "score": 0.6311
+        },
+        {
+          "func_name": "common_arg_parser",
+          "repository": "openai/baselines",
+          "score": 0.6096
+        },
+        {
+          "func_name": "argparser",
+          "repository": "MatMaul/pynetgear",
+          "score": 0.5961
+        },
+        {
+          "func_name": "_arg_parser",
+          "repository": "openstax/cnx-litezip",
+          "score": 0.5923
+        }
+      ]
+    },
+    {
+      "query": "Parse arguments not consumed by arg parser into a dicitonary",
+      "gold_func": "parse_unknown_args",
+      "gold_repo": "openai/baselines",
+      "rank": 1,
+      "top5": [
+        {
+          "func_name": "parse_unknown_args",
+          "repository": "openai/baselines",
+          "score": 0.7668
+        },
+        {
+          "func_name": "_parse_args",
+          "repository": "jpweiser/cuts",
+          "score": 0.7396
+        },
+        {
+          "func_name": "parse_cmdline_kwargs",
+          "repository": "openai/baselines",
+          "score": 0.7148
+        },
+        {
+          "func_name": "parse_arguments",
+          "repository": "marl/jams",
+          "score": 0.6777
+        },
+        {
+          "func_name": "HeronExecutor.parse_args",
+          "repository": "apache/incubator-heron",
+          "score": 0.669
+        }
+      ]
+    }
+  ]
+}

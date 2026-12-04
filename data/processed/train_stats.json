@@ -1,0 +1,12 @@
+{
+  "raw": 412178,
+  "docstring_removed": 411610,
+  "docstring_mode_ast": 407705,
+  "drop_short_query": 20501,
+  "drop_code_length": 6438,
+  "drop_duplicate_query": 32965,
+  "docstring_mode_regex": 4011,
+  "drop_leak": 2125,
+  "docstring_mode_none": 462,
+  "kept": 350149
+}
