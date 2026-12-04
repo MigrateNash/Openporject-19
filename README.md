@@ -2,6 +2,10 @@
 
 AI 3602 期末项目。给定自然语言功能描述，从固定的 CodeSearchNet Python 函数库中检索正确函数。
 
+## Demo 视频
+
+[demo/FuncSeek_Demo.mp4](demo/FuncSeek_Demo.mp4)（Git LFS，约 103MB，97 秒）
+
 ## 全量结果（test 19,785 / validation 19,454）
 
 最佳配置（validation 选出）：`w_lex=0.5 / w_sem=0.5 / rrf_k=10 / API β=0.2`。
